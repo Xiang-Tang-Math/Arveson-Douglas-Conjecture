@@ -1,0 +1,2588 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+ pdftitle={Arveson-Douglas Theorem for General Polynomial Ideals},
+ pdfkeywords={Drury-Arveson space, polynomial submodule, essential normality, weak Schatten class, Gaussian division},
+ pdfsubject={Boundary rescaling, affine Gaussian coercivity and the Arveson-Douglas conjecture}}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{maintheorem}[thm]{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathbb B}\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}\newcommand{\M}{\mathcal M}\newcommand{\Q}{\mathcal Q}
+\newcommand{\OO}{\mathcal O}\newcommand{\A}{\mathcal A}\newcommand{\K}{\mathcal K}
+\newcommand{\Schat}{\mathcal S}
+\DeclareMathOperator{\ran}{ran}\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\codim}{codim}
+\newcommand{\Id}{\mathbf 1}\newcommand{\del}{\partial}
+\newcommand{\abs}[1]{\lvert#1\rvert}\newcommand{\dbar}{\bar\partial}
+\allowdisplaybreaks[2]
+\emergencystretch=1.4em
+
+
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\large\bfseries\@title\end{center}}
+\makeatother
+\title[Arveson-Douglas Theorem for General Polynomial Ideals]{Arveson-Douglas Theorem for General Polynomial Ideals}
+\date{December 2, 2026}
+\subjclass[2020]{Primary 47A13. Secondary 32W05, 13D02, 47B10}
+\keywords{Drury--Arveson space, polynomial submodule, essential normality, weak Schatten ideal, Gaussian division}
+\begin{document}
+\begin{abstract}
+We prove essential normality for the quotient of Drury--Arveson space by the closure of an arbitrary
+polynomial ideal. If the zero variety has complex dimension $\kappa>0$, the singular values of each
+coordinate commutator are $O(n^{-1/\kappa})$. For a zero-dimensional variety the quotient is finite
+dimensional. We obtain the same estimates for polynomial submodules of finite coefficient multiplicity,
+with $\kappa$ the dimension of the affine support. For scalar ideals in weighted Bergman space we
+sharpen the exponent on each fixed ball by using the dimension of the zero variety inside the open
+ball. Components that only touch the sphere contribute nothing to the Bergman quotient.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\tableofcontents
+\enlargethispage{4pt}
+
+\section{Introduction}\label{sec:intro}
+Let $I$ be a proper ideal in $\C[z_1,\ldots,z_d]$. We impose the relations in $I$ on the
+Drury--Arveson shift by compressing its coordinate multipliers to $\overline I^{\,\perp}$.
+We prove that the resulting tuple is essentially normal. More precisely, if $V(I)$ has complex
+dimension $\kappa>0$, then the $n$th singular value of each coordinate commutator is
+$O(n^{-1/\kappa})$. We allow nonhomogeneous generators, nilpotents in the quotient algebra,
+and arbitrary contact between the variety and the sphere.
+
+We state the result for a polynomial submodule $M\subset R_d^r$, where
+$R_d=\C[z_1,\ldots,z_d]$ and $d,r$ are positive integers. On the ball $|z|<R$ we use the space
+$\HH_{d,R}(\sigma)$ with kernel $(1-\langle z,w\rangle/R^2)^{-\sigma}$, where $R>0$ and
+$\sigma\ge1$. We take the Hermitian product linear in its first variable. At $\sigma=1$ we obtain
+Drury--Arveson space. At $\sigma=d+1+\beta$, $\beta>-1$, we obtain the Bergman space with
+normalized measure proportional to $(1-|z|^2/R^2)^\beta dV$.
+In $\HH_{d,R}(\sigma)\otimes\C^r$ we write
+\[
+ E=\overline M,\qquad Q=E^\perp,\qquad Z_j=M_{z_j}\otimes I_r,\qquad
+ S_j=P_QZ_j|_Q,\quad V_j=Z_j|_E,\quad T_j=P_EZ_j|_Q .
+\]
+Thus $T_j^*=P_Q Z_j^*|_E$ is the projected backward shift. We write $\Schat_{p,\infty}$ for
+the weak Schatten class of compact operators with $s_n=O(n^{-1/p})$, numbering the singular
+values from one. On $Q^d$ we use the self-adjoint matrix $\mathcal C=([S_i^*,S_j])_{i,j=1}^d$.
+We denote its negative part by $\mathcal C_-=\max(-\mathcal C,0)$ and set
+$N_-(s;\mathcal C)=\operatorname{rank}\mathbf1_{(-\infty,-s]}(\mathcal C)$ for $s>0$.
+
+\begin{maintheorem}\label{th:main}
+Let $M\subset R_d^r$ and let $B_M=R_d^r/M$. For every fixed $R>0$ and $\sigma\ge1$ the quotient
+tuple $S$ and the restriction tuple $V$ are essentially normal. In every case
+$[V_i^*,V_j]\in\Schat_{d,\infty}$ for $1\le i,j\le d$. For the quotient we have the following
+three cases.
+
+\smallskip\noindent\textup{(i) \textbf{Empty support.}}
+If $B_M=0$, then $M=R_d^r$ and $Q=0$.
+
+\smallskip\noindent\textup{(ii) \textbf{Zero-dimensional support.}}
+If $B_M\ne0$ and $\kappa=\dim(R_d/\operatorname{Ann}_{R_d}B_M)=0$, then $Q$ is finite
+dimensional, possibly zero. The operators $T_j$, $T_j^*$, $[P_E,Z_j]$ and all quotient commutators have finite rank.
+
+\smallskip\noindent\textup{(iii) \textbf{Positive-dimensional support.}}
+If $B_M\ne0$ and $1\le\kappa=\dim(R_d/\operatorname{Ann}_{R_d}B_M)\le d$, then
+\begin{align}
+ T_j,\quad T_j^*,\quad [P_E,Z_j]&\in\Schat_{2\kappa,\infty},\label{eq:maincorner}\\
+ [S_i^*,S_j],\quad\mathcal C,\quad\mathcal C_-&\in\Schat_{\kappa,\infty},\qquad
+ N_-(s;\mathcal C)=O_{M,R,\sigma}(s^{-\kappa})\quad(s\downarrow0).\label{eq:maincomm}
+\end{align}
+In particular $[S_i^*,S_j]\in\Schat_p$ for every $p>\kappa$. The constants in
+the estimates may depend on $M$, $R$ and $\sigma$.
+\end{maintheorem}
+
+\begin{remark}[Sharpness]\label{rem:sharpness}
+We give two examples in Sections~\ref{sec:fourvar} and~\ref{sec:negative}. In the four-variable
+Drury--Arveson space, fix $a\in\C[x,y]$ and take $I=(u^2,uv,v^2-a(x,y)u)$. Here $\kappa=2$ and
+$s_n([S_x^*,S_x])\asymp_a n^{-1/2}$, so this single commutator already fails to be Hilbert--Schmidt.
+For every $\kappa\ge1$ we also exhibit an ideal in $\kappa+2$ variables for which
+$N_-(s;\mathcal C)\asymp s^{-\kappa}$ at a radius where a cusp meets the sphere. In that example
+we obtain the negative directions from a doubled plane. The second component supplies the cusp.
+\end{remark}
+
+\subsection*{Historical background}
+Arveson introduced the $d$-shift as a model for commuting row contractions \cite{arv98}. In
+connection with his index formula, he asked whether the commutators of every graded pure
+$d$-contraction of finite rank belong to $\Schat_p$ for $p>d$ \cite[Problem~2]{arv02}.
+His Conjecture~B asks for compactness of the projection commutators for submodules generated
+by arbitrary vector polynomials \cite[\S5, p.~116]{arv05}. At $\sigma=1$ each case of
+Theorem~\ref{th:main} gives this compactness. Douglas asked for $\Schat_p$ membership
+for scalar unweighted Bergman quotients when $p>\dim_\C(V(I)\cap\B_d)$
+\cite[Conjecture~9]{douglas}. The dimension in his conjecture can be smaller than the
+full affine dimension in Theorem~\ref{th:main}. In Section~\ref{sec:bergman} we prove
+that removing the primary components that miss the open ball preserves the scalar
+Bergman quotient, even when a component touches the sphere. Corollary~\ref{cor:bergmaninside}
+gives Douglas's threshold, with a weak endpoint in positive dimension, for every Bergman weight
+$\beta>-1$ and every fixed radius.
+
+Several earlier arguments explain why the hypotheses on the ideal matter. Douglas and K.~Wang
+treated principal Bergman submodules, and Fang and Xia treated principal Drury--Arveson submodules
+\cite{dw,fx}. Shalit, and later Biswas and Shalit, studied division estimates for several
+generators \cite{shalit,bs}. Geometric approaches relate essential normality to the regularity of
+the variety near the sphere \cite{ee,dyw,ding}. For homogeneous polynomial relations, Ding, Fang
+and Tang and, independently, Bruce and Dor-On obtained the singular-value estimate with exponent
+given by the support dimension \cite{dft,bd}. For an affine ideal the orthogonal projection onto
+its closure can mix arbitrarily many degrees. It is this loss of the grading that we address here.
+
+\subsection*{Idea of the proof}
+Relative to $E\oplus Q$, the off-diagonal block of $Z_j$ is $T_j$. Multiplying the two block
+matrices gives
+\[
+ [S_i^*,S_j]=P_Q[Z_i^*,Z_j]|_Q-T_i^*T_j .
+\]
+We can estimate the first term degree by degree in the ambient space. For the second, the
+filtered polynomial quotient has only $O(L^\kappa)$ independent classes of degree less than $L$.
+In an equivalent Bergman model we use this count twice, to remove the low Taylor terms of both
+the input and its image under the corner. On the remaining subspace we prove a norm bound
+$O(L^{-1/2})$. The codimension bound then gives $s_n(T_j)=O(n^{-1/(2\kappa)})$.
+The product in the displayed identity accounts for the exponent $1/\kappa$. To handle vector
+coefficients we encode the module in a scalar ideal by adjoining square-zero variables. We include
+the annihilator of $B_M$ in that ideal so that the reduction preserves $\kappa$.
+
+Suppose the $O(L^{-1/2})$ bound fails. The mass of a sequence witnessing failure concentrates
+near the sphere. At boundary depth $\delta$ we rescale the tangential variables by $\sqrt\delta$
+and the normal variable by $\delta$. We follow the ideal at the same centers, but on a wider
+normal scale $A\delta$. The extra factor $A$ can tend to infinity arbitrarily slowly.
+We use a holomorphic cutoff to show that the exceptional centers carry vanishing mass.
+At the remaining centers the wider limit is invariant under normal translations. It is therefore
+a cylinder over a transverse ideal. Taking this limit in the Hilbert scheme keeps the relations
+and their multiplicities. A local division argument on a transverse slice then recovers ideal
+membership at nonzero central frequencies, even for this slow separation of scales.
+
+The first rescaling gives a holomorphic function $F$ on a Siegel domain, normalized by $F(0,0)=1$.
+Decay along the normal axis forces a nonzero frequency in its central Fourier transform.
+After localizing in frequency and translating in the tangential variables, we obtain an entire
+function $g\ne0$ and an affine ideal $J$. Local division puts $g$ in the analytic ideal generated
+by $J$, while orthogonality gives $p^\sharp(\partial)g=0$ for every $p\in J$. Here
+$p^\sharp(\partial)$ is the Gaussian adjoint of multiplication by $p$ on polynomials.
+The boundary estimates allow $g$ to have infinite ordinary Gaussian norm. We therefore use
+Ding--Fang--Tang's two-ball division theorem \cite[Theorem~C]{dft} and an $L^2$ estimate for
+$\bar\partial$ to divide $g$ with an additional polynomial weight. Gaussian integration by parts
+with this weight gives $g=0$. This contradiction proves the bound on $T_j$.
+
+\subsection*{Organization of the paper}
+In Section~\ref{sec:operator} we reduce Theorem~\ref{th:main} to a scalar estimate on
+functions whose low Taylor coefficients vanish. Section~\ref{sec:schemes} gives the
+algebraic and analytic facts we need about limits of polynomial ideals. In
+Section~\ref{sec:geometry} we select the boundary centers and extract a common limit
+for the ideal and quotient functions. Section~\ref{sec:division} identifies the ideal
+membership and the adjoint equations satisfied by this limit. We prove the Gaussian
+estimate in Section~\ref{sec:fock} and apply it at a nonzero central frequency in
+Section~\ref{sec:freq} to finish the proof.
+
+In Section~\ref{sec:qual} we treat continuous boundary symbols.
+Section~\ref{sec:examples} gives sharpness examples and examines what happens to
+multiplicities under rescaling. In Section~\ref{sec:bergman} we pass from the affine
+dimension to the dimension inside the ball for scalar Bergman quotients.
+Appendix~\ref{sec:contactproof} proves the horizontal covering and constructs the
+holomorphic cutoff used in Sections~\ref{sec:geometry} and~\ref{sec:bergman}.
+
+\section{The coordinate corner and the scalar reduction}\label{sec:operator}
+We work first on the unit ball and write $\HH_d(\sigma)=\HH_{d,1}(\sigma)$.
+Indeed, dilation $f\mapsto f(R\,\cdot)$ identifies the two Hilbert spaces isometrically.
+It replaces each polynomial relation $p$ by $p(R\,\cdot)$ and intertwines $Z_j$ on the ball
+of radius $R$ with $RZ_j$ on the unit ball. This change of variables preserves the support dimension.
+
+\subsection{Counting without a grading}
+We filter a free polynomial module by total degree, with its standard basis in degree zero,
+and give each quotient the image filtration $F_{<L}$. To count its dimensions it suffices
+first to consider a proper ideal $I$. Let $I^h$ be the homogenization of the whole ideal
+in the additional variable $z_0$. We have
+\[
+ F_{<m+1}(R_d/I)\simeq(\C[z_0,z_1,\ldots,z_d]/I^h)_m .
+\]
+Indeed, evaluation at $z_0=1$ sends a homogeneous form of degree $m$ to a polynomial of
+degree at most $m$. Its inverse takes a polynomial to its homogenization to degree $m$.
+The two maps respect precisely the relations on the respective sides. The Hilbert polynomial
+on the right has degree $\dim(R_d/I)$ \cite[Ch.~I, \S7]{hart}. Now put
+$A=\operatorname{Ann}_{R_d}B_M$. The surjection $(R_d/A)^r\to B_M$ preserves the filtration
+and is onto on each filtered piece, so $h_{B_M}(L):=\dim F_{<L}B_M=O((1+L)^\kappa)$.
+
+Let $C_L$ denote Taylor truncation below degree $L$, an orthogonal projection in the ambient
+space. Although $Q$ need not be graded, the adjoint of $C_L|_Q$ on the space of truncated
+polynomials is just $P_Q$. Since $P_Q$ kills $M\cap F_{<L}R_d^r$, we obtain
+\begin{equation}
+ \operatorname{rank}(C_L|_Q)\le h_{B_M}(L).\label{eq:hilb}
+\end{equation}
+When $\kappa=0$ these dimensions are bounded and $B_M$ is finite dimensional. The projections
+of vector polynomials are dense in $Q$, and all belong to the image of the map $B_M\to Q$
+induced by $P_Q$. Hence this map is onto and $Q$ is finite dimensional.
+
+\begin{prop}[Compression criterion]\label{prop:ambient}
+If $\kappa>0$, then $P_Q[Z_i^*,Z_j]|_Q\in\Schat_{\kappa,\infty}$. The diagonal commutators
+$[S_j^*,S_j]$ belong to $\Schat_{\kappa,\infty}$ for every $j$ if and only if
+$T_j\in\Schat_{2\kappa,\infty}$ for every $j$. Either condition gives $\Schat_{\kappa,\infty}$
+membership for all mixed commutators and the matrix and restriction estimates of the Main Theorem.
+\end{prop}
+\begin{proof}
+We begin with the ambient tuple. If $f$ is homogeneous of degree $m\ge1$, the monomial norms
+give $Z_i^*f=\partial_i f/(m+\sigma-1)$. Applying this identity to $z_j f$ gives
+\[
+ [Z_i^*,Z_j]f=\frac{\delta_{ij}f-Z_j Z_i^*f}{m+\sigma}.
+\]
+Consequently $P_Q[Z_i^*,Z_j]C_L|_Q$ approximates $P_Q[Z_i^*,Z_j]|_Q$ to within $C/(1+L)$.
+Its rank is at most $h_{B_M}(L)$ by \eqref{eq:hilb}. Choosing $L$ of order $n^{1/\kappa}$
+with $h_{B_M}(L)<n$ proves the assertion about the compression. Counting all monomials of
+degree $<L$ gives rank $O(L^d)$ and proves $[Z_i^*,Z_j]\in\Schat_{d,\infty}$ in the ambient space.
+
+In the decomposition $E\oplus Q$ we have $Z_j=\left(\begin{smallmatrix}V_j&T_j\\0&S_j\end{smallmatrix}\right)$.
+The two diagonal entries of the commutator give
+\begin{align}
+ [S_i^*,S_j]&=P_Q[Z_i^*,Z_j]|_Q-T_i^*T_j,\nonumber\\
+ [V_i^*,V_j]&=P_E[Z_i^*,Z_j]|_E+T_jT_i^* .\label{eq:blocks}
+\end{align}
+Suppose first that the corners belong to $\Schat_{2\kappa,\infty}$. Both products on the
+right belong to $\Schat_{\kappa,\infty}$ by $s_{m+n-1}(XY)\le s_m(X)s_n(Y)$.
+The sum inequality $s_{m+n-1}(X+Y)\le s_m(X)+s_n(Y)$ now gives the quotient bound.
+It also gives the restriction bound, since $\kappa\le d$. Conversely, taking $i=j$ in the
+first identity recovers $T_j^*T_j$ from the diagonal commutator and the ambient compression.
+The claimed implication follows from $s_n(T_j)^2=s_n(T_j^*T_j)$.
+
+A finite matrix of $\Schat_{\kappa,\infty}$ entries lies in the same ideal, again by the
+sum inequality. Since $\mathcal C$ is self-adjoint, each negative eigenvalue contributes its
+absolute value to the singular-value sequence. This proves the bounds for $\mathcal C_-$
+and $N_-$. Finally $[P_E,Z_j]$ is $T_j$ extended by zero. When $Q$ is finite dimensional
+the products in \eqref{eq:blocks} have finite rank, so the ambient estimate still applies
+to the restriction. For $Q=0$ the restriction is the ambient tuple itself.
+\end{proof}
+
+\subsection{One scalar ideal for all coefficient directions}
+We encode the coefficient vector $f=(f_1,\ldots,f_r)$ by the polynomial $\Lambda f=\sum_iw_if_i$ in $r$ auxiliary variables. In $R_d[w]$ we take the ideal
+\begin{equation}
+ K_M=A R_d[w]+(\Lambda f:f\in M)+(w_1,\ldots,w_r)^2 .\label{eq:annthick}
+\end{equation}
+We use the square-zero variables of \cite[\S9.2]{dft} and also impose the annihilator $A$. This last relation keeps the support dimension equal to $\kappa$.
+
+\begin{lem}\label{lem:square}
+The scalar algebra $R_d[w]/K_M$ is $(R_d/A)\oplus B_M$ with product $(a,f)(b,g)=(ab,ag+bf)$. In
+particular $\sqrt{K_M}=(\sqrt A,w)$, and its support dimension is $\kappa$. The part of $K_M$ of
+auxiliary degree one is exactly $\Lambda M$.
+\end{lem}
+\begin{proof}
+Write a polynomial modulo $(w)^2$ as $f_0+\sum w_i f_i$ and send it to
+$(f_0\bmod A,(f_i)\bmod M)$. We can multiply the two classes by the rule in the statement
+because $A$ annihilates $B_M$. The map is onto and its kernel in $R_d[w]$ is $K_M$.
+Every element of the second summand has square zero, which gives the stated radical.
+The linear terms arising from $A$ already lie in $\Lambda M$ since $AR_d^r\subset M$.
+This proves the assertion about auxiliary degree one. In total degree $<L$ the same
+description gives dimension $h_{R_d/A}(L)+h_{B_M}(L-1)$, with the last term zero for $L=1$.
+\end{proof}
+
+For the scalar proof we use every power kernel of exponent $\alpha>0$ and the auxiliary logarithmic kernel
+\[
+ K_0(z,\zeta)=1+\log\frac{1}{1-\langle z,\zeta\rangle}.
+\]
+We denote the latter space by $\HH_b(0)$ in $b$ variables. Monomials are orthogonal, the constant has
+norm one, and for $m=|\gamma|\ge1$ expansion of the kernels gives
+\begin{equation}
+ \|z^\gamma\|_\alpha^2=\frac{\gamma!}{(\alpha)_m}\quad(\alpha>0),\qquad
+ \|z^\gamma\|_0^2=\frac{\gamma!}{(m-1)!} .\label{eq:norms}
+\end{equation}
+Here $(a)_m$ is the rising factorial with $(a)_0=1$. Polynomials are dense, multiplication by each
+coordinate is bounded by the monomial formula, and norm convergence implies uniform convergence on
+compact subsets.
+
+The map $f\mapsto c\Lambda f$ is unitary onto the closed scalar sector of auxiliary degree one if its
+parameter and $c$ are chosen as follows. At $\sigma=1$ take $\alpha=0$, $c=1$. At $\sigma>1$ take
+$\alpha=\sigma-1$, $c=\sqrt{\sigma-1}$. Indeed \eqref{eq:norms} gives
+\[
+ \|z^\gamma w_i\|_{0}^2=\frac{\gamma!}{m!},\qquad
+ \|z^\gamma w_i\|_{\sigma-1}^2=
+ \frac{\gamma!}{(\sigma-1)(\sigma)_m}\quad(\sigma>1).
+\]
+Distinct linear auxiliary directions are orthogonal. The auxiliary circle $w\mapsto e^{it}w$ preserves
+$K_M$ and its closure. Its degree-one Fourier projection sends polynomials in $K_M$ onto $\Lambda M$.
+Applying that projection to an approximating sequence shows that the degree-one sector of $[K_M]$ is
+precisely the image of $E$. Each $z_j$ and its adjoint preserve this sector in the full space. Thus the
+vector corner is a restriction of the scalar corner for $K_M$ to the reducing degree-one sectors of its
+domain and range. By Lemma~\ref{lem:square} a scalar estimate at exponent $2\kappa$ gives precisely the
+vector estimate required in \eqref{eq:maincorner}.
+
+\subsection{An integral model and the tail estimate}
+We turn to the scalar problem. We write $b$ for its ambient dimension and $I\subset R_b$ for the ideal. For the zero ideal the corner vanishes, and the unit ideal has zero quotient. Nonzero proper
+ideals in one variable have dimension zero. We may therefore assume $b\ge2$, $0\ne I\ne R_b$,
+$\kappa=\dim R_b/I>0$. Write $E_0=[I]$, $Q_0=E_0^\perp$. Take
+\[
+ N=\sum_{i=1}^b z_i\partial_i,\qquad D=(1+N)^k,\qquad
+ k\ge\max(b+3,\lceil 2\alpha\rceil),\qquad
+ \lambda=\alpha+2k,\qquad\beta=\lambda-b-1 .
+\]
+The choice of $k$ makes $\beta>-1$ and also works for the fixed-scale argument of
+Section~\ref{sec:qual}. Put $B=A_\beta^2(\B_b)$ with probability measure
+$d\mu=c_{b,\beta}(1-|z|^2)^\beta dV$. Its monomial norm is $\gamma!/(\lambda)_m$ by the radial beta
+integral. The unitary $U:\HH_b(\alpha)\to B$ has degree multipliers $u_m>0$, $u_0=1$, given for $m\ge1$
+by
+\[
+ u_m^2=\frac{(m+\alpha)_{2k}}{(\alpha)_{2k}}\quad(\alpha>0),\qquad
+ u_m^2=\frac{(m)_{2k}}{(2k-1)!}\quad(\alpha=0).
+\]
+Thus $A_0=DU^{-1}$ is positive, bounded and invertible, with multiplier $c+O((1+m)^{-1})$ for a
+constant $c>0$. The transported coordinate multiplier is the Bergman shift on degree $m$ times
+$u_{m+1}/u_m=1+O((1+m)^{-1})$. Put $\M=DE_0=\overline{DI}$, $Q'=\M^\perp$ and $T=P_\M M_{z_j}|_{Q'}$,
+fixing $j$ for the scalar proof.
+
+\begin{prop}[A half-order tail suffices]\label{prop:reduction}
+Let $D_L=\{q\in Q':C_Lq=C_LTq=0\}$. It has codimension $O_I(L^\kappa)$ in $Q'$. If
+\begin{equation}\label{eq:tail}
+                 \|T|_{D_L}\|\le C L^{-1/2}\qquad(L\ge1),
+\end{equation}
+then $P_{E_0}M_{z_j}|_{Q_0}\in\Schat_{2\kappa,\infty}$ in the original scalar norm.
+\end{prop}
+\begin{proof}
+Since $D$ is diagonal and invertible on polynomials of degree $<L$, the space
+$D(I\cap F_{<L}R_b)$ has dimension $\dim(I\cap F_{<L}R_b)$. It is perpendicular
+to $C_LQ'$. Subtracting dimensions in $F_{<L}R_b$ bounds the rank of $C_L|_{Q'}$
+by $O_I(L^\kappa)$. If $C_Lq=0$, then $C_L M_{z_j}q=0$, and therefore
+$C_LTq=-C_LP_{Q'}M_{z_j}q$. On $\ker(C_L|_{Q'})$ the image of $C_LT$ thus lies
+in $C_L Q'$. Counting the two conditions successively gives
+$\operatorname{codim}_{Q'}D_L\le2\operatorname{rank}(C_L|_{Q'})$.
+It follows from \eqref{eq:tail} that the operator $T P_{Q'\ominus D_L}$
+has rank at most $C_1L^\kappa$ and approximates $T$ to within $C_2L^{-1/2}$.
+For all large $m$ we may take $L\asymp m^{1/\kappa}$ with $C_1L^\kappa<m$.
+This proves the required singular-value decay in $B$.
+
+We must still return to the original Hilbert norm. Let $i:Q'\hookrightarrow B$ be the
+inclusion. For a degree multiplier $D_1$ of size $O((1+n)^{-1})$ on degree $n$, the same
+truncation shows $D_1 i\in\Schat_{\kappa,\infty}$. We may multiply this operator on the
+left by a bounded shift. Now $\M=A_0UE_0$ and $A_0$ is self-adjoint and invertible, whence
+$A_0Q'=UQ_0$. Thus $W=c^{-1}A_0i$ has range $UQ_0$ and $W-i\in\Schat_{\kappa,\infty}$.
+Expanding $W^*W-i^*i$ puts $W^*W-1$ in the same ideal. Since $W$ is bounded below,
+\[
+ (W^*W)^{-1}-1=-(W^*W)^{-1}(W^*W-1)\in\Schat_{\kappa,\infty}.
+\]
+Using $P_{UQ_0}=W(W^*W)^{-1}W^*$ and $P_{Q'}=ii^*$, we conclude that
+$P_{UQ_0}-P_{Q'}\in\Schat_{\kappa,\infty}$.
+In degree $n$ the transported coordinate shift differs from $M_{z_j}$ by
+$M_{z_j}(u_{n+1}/u_n-1)$, another error of this class on $Q'$.
+Replacing the domain projection, the range projection and then the shift in the transported
+corner therefore changes it by an operator of class $\Schat_{\kappa,\infty}$. Here we extend
+both corners by zero on their orthogonal complements. Since $\kappa>0$ and
+$\Schat_{\kappa,\infty}\subset\Schat_{2\kappa,\infty}$, the estimate in $B$ gives the result.
+\end{proof}
+
+\section{Normal translation in limits of affine schemes}\label{sec:schemes}
+Let $X\subset\PP^b$ be the scheme-theoretic closure of $\operatorname{Spec}(R_b/I)$. Its homogeneous
+ideal sheaf comes from homogenizing all elements of $I$ as in Section~\ref{sec:operator}. Its affine
+ideal on $z_0=1$ is therefore $I$, including its embedded components. Every affine coordinate change
+acts projectively. The resulting schemes have the same Hilbert polynomial, so their Hilbert points have
+subsequential limits in a single projective Hilbert scheme \cite{groth,hart}. We use the equivariant Grassmannian embedding in high degree followed by the Pl\"ucker embedding. We take tangents and fundamental vector fields in the resulting smooth ambient projective space. Write
+$y\in\C^{b-1}$ and $\xi\in\C$ for the coordinates of a rescaled affine chart.
+
+\begin{lem}[Normal translations]\label{lem:translation}
+A Hilbert point at which the fundamental vector of the translation $\partial_\xi$ vanishes is fixed by
+all complex translations in $\xi$. Its affine ideal is $J\C[y,\xi]$ for an ideal $J\subset\C[y]$.
+\end{lem}
+\begin{proof}
+Let $\theta$ be the Hilbert point, and let $\tau_t$ denote translation by $t$ in $\xi$.
+The derivative of $t\mapsto\tau_t\theta$ at any $t$ is the translate of its derivative
+at zero. Hence the orbit map is constant. If $I'$ is the affine ideal of $\theta$ and
+$p\in I'$, we have $p(y,\xi+t)\in I'$ for all $t\in\C$. Interpolating in $t$ at
+$1+\deg_\xi p$ distinct values shows that every coefficient of this polynomial in $t$
+belongs to $I'$. In particular the leading coefficient $a(y)$ of $p$ in $\xi$ belongs
+to $J=I'\cap\C[y]$. We subtract $a(y)\xi^{\deg_\xi p}$ and continue by induction on
+the degree. Thus $I'=J\C[y,\xi]$, including the cases $I'=0$ and $I'=(1)$.
+\end{proof}
+
+\subsection{The exceptional set at a fixed power scale}
+For $s\in\C^\times$ and $G\in\mathrm{GL}_b(\C)$ put
+\[
+ D_s=\operatorname{diag}(s^2,\ldots,s^2,s^3),\qquad
+ \Theta(x,s,G)=[(x+G D_s\,\cdot)^{-1}X].
+\]
+At $\zeta$ in the unit sphere $S$ let $H_\zeta=\{v:\langle v,\zeta\rangle=0\}$. A $C^1$ patch in $S$ is
+horizontal when its real tangent lies in $H_\zeta$ at every point.
+
+\begin{thm}[Fixed-scale cylinders]\label{th:fixedcylinder}
+There exists a closed semialgebraic $F\subset S$ covered by countably many compact subsets of
+horizontal $C^1$ patches, with the following property. Suppose $x_\nu\to\zeta\in S\setminus F$,
+$s_\nu\to0$, $s_\nu\ne0$, and $G_\nu\to G$, with $G$ unitary and last column $\zeta$. Every limit of
+$\Theta(x_\nu,s_\nu,G_\nu)$ has affine ideal $J\C[y,\xi]$. The traces of holomorphic polynomials are
+dense in $C(F)$.
+\end{thm}
+\begin{proof}
+We take the reduced closure of the graph of the Hilbert-point map in
+$\C^b\times\C\times\mathrm{GL}_b\times\operatorname{Hilb}$. Its open graph on $s\ne0$ is smooth. Choose
+a complex algebraic Whitney stratification compatible with this graph and the exceptional fiber over
+$s=0$. Subdivide the exceptional strata and partition the $x$-space into smooth locally closed complex
+strata $Y$ so that each resulting exceptional stratum maps submersively onto its base stratum. To
+obtain the subdivision take a dense smooth open on each component of the base. For the finitely many
+dominant smooth pieces generic smoothness allows restriction to a common dense base open. Remove the
+closures of the images of nondominant pieces and repeat on the smaller-dimensional complement,
+stratifying inverse images inside the previous exceptional strata. This terminates by dimension.
+Whitney (a) for the original stratification still puts the tangent of each refined exceptional piece
+inside every limiting full open-graph tangent at that point \cite{hn}. If the open graph is itself
+subdivided, pass to a subsequence lying in one stratum and use inclusion in the full tangent.
+
+Fix $v\in T_\zeta Y$ at a limiting point $(\zeta,0,G,\theta)$. By submersivity we may lift $v$ to a tangent vector of the exceptional stratum through that point. Passing to convergent full open-graph tangents along the given
+sequence, the lift is a limit of bounded open-graph tangents $(v_\nu,\dot s_\nu,\dot
+G_\nu,\dot\theta_\nu)$. The derivative of the pullback action is the negative of the fundamental vector
+field of the infinitesimal affine map with translation and linear parts
+\[
+ D_{s_\nu}^{-1}G_\nu^{-1} v_\nu,\qquad
+ D_{s_\nu}^{-1}G_\nu^{-1}\dot G_\nu D_{s_\nu}
+             +D_{s_\nu}^{-1}\dot D_{s_\nu}.
+\]
+The linear part costs $O(|s_\nu|^{-1})$ since each ratio of diagonal scales is at most $|s_\nu|^{-1}$
+in modulus and $\dot s_\nu$ is bounded. Multiplication by $s_\nu^3$ therefore kills the linear part and
+leaves limiting translation $(0,(G^{-1}v)_b)$. Meanwhile $s_\nu^3\dot\theta_\nu\to0$. Holomorphicity
+and continuity of the projective action imply that this translation has vanishing fundamental vector at
+$\theta$. If $T_\zeta Y\not\subset H_\zeta$, choose $v$ with $(G^{-1}v)_b=\langle v,\zeta\rangle\ne0$
+and apply Lemma~\ref{lem:translation}.
+
+Take for $F$ the closure in $S$ of the finite union of the loci $\{\zeta\in Y\cap S:T_\zeta Y\subset
+H_\zeta\}$. These loci are real semialgebraic. In a real semialgebraic Whitney stratification of the
+closure compatible with the loci, every stratum inside their union is horizontal. At a frontier point,
+limits of horizontal tangent planes lie in the complex tangent by continuity, and Whitney (a) puts the
+frontier tangent there as well \cite{bcr}. A countable compact exhaustion of coordinate patches in the
+strata gives the stated cover.
+
+For density, let $\mu_F$ be a finite complex measure on $F$ annihilating the polynomial traces. It
+annihilates the ball algebra by radial dilation and uniform Taylor approximation. For any compact patch
+piece $K$ of the cover, Rudin's theorem gives a peak function $a$ for $K$ in the ball algebra and an
+extension $b_0$ in that algebra for each continuous function on $K$ \cite[Theorem~3.1]{rudin}.
+Integrate $a^j b_0$ against $\mu_F$ and let $j\to\infty$. Dominated convergence shows that the
+restriction $\mu_F|_K$ is zero as a measure, so $|\mu_F|(K)=0$. Countable subadditivity gives
+$\mu_F=0$. The representation of continuous functionals by measures and Hahn--Banach prove density.
+\end{proof}
+
+For a physical depth $\delta$, the choice $s=\delta^{1/4}$ in this theorem gives tangential length
+$\sqrt\delta$ and normal length $\delta^{3/4}$. We will use both this geometric fact and a quantitative
+version in which the normal length is $A\delta$, with $A$ chosen by the defect itself. Both versions
+require exactly the same local facts about a varying affine ideal.
+
+\subsection{Local division at a Hilbert point}
+Suppose the Hilbert points converge in the complex topology. We need to pass through the
+limit in two directions. For the adjoint equations we approximate a polynomial in the limiting
+ideal by polynomials in the nearby ideals. For ideal membership we start with functions in the
+nearby ideals and identify their locally uniform limits.
+
+\begin{lem}[Rows and relations in a flat family]\label{lem:family}
+Fix a Hilbert point $\theta_0$ of $\PP^l$. On a neighborhood of $\theta_0$ we can choose polynomial matrices $A_\theta$ and $C_\theta$ on the affine
+chart, varying holomorphically in the parameter, for which $A_\theta$ is
+a generating row of the affine ideal and $\im C_\theta=\ker A_\theta$
+over $\C[y_1,\ldots,y_l]$. Their degrees are bounded on that neighborhood.
+In particular, if $\theta_\nu\to\theta_0$ then every polynomial $p$ in
+the limiting affine ideal is a coefficientwise limit of polynomials $p_\nu$
+of bounded degree in the respective ideals.
+\end{lem}
+\begin{proof}
+On the product of $\PP^l$ with the parameter space let
+$0\to\mathcal I\to\OO\to\mathcal F\to0$ be the universal sequence. Flatness of
+$\mathcal F$ over the base gives exactness on each fiber. Since $\OO$ is flat over
+the base as well, the Tor sequence gives flatness of $\mathcal I$.
+Choose a twist for which the twisted ideal is relatively generated and has vanishing
+higher cohomology on the fibers. Its direct image is locally free and commutes with
+base change. The evaluation of a local basis, after untwisting, maps a sum of line
+bundles onto $\mathcal I$. Its kernel is flat by the same Tor sequence. We repeat the
+construction for that kernel. In local frames over the parameter space the two maps
+are matrices of homogeneous polynomials. We dehomogenize on the chosen affine chart.
+Exactness on each fiber gives the polynomial presentation there, since global sections
+are exact for quasicoherent sheaves on an affine scheme \cite{groth,hart}. The twists
+bound the degrees independently of the parameter. To approximate $p$ write
+$p=A_{\theta_0}u$ for a polynomial column $u$ and keep $u$ fixed as $\theta$ varies.
+\end{proof}
+
+\begin{lem}[Complementary projection on a privileged polycylinder]\label{lem:division}
+Let $A_0$ be a polynomial row and $C_0$ a matrix generating its polynomial
+relations. Every point in the affine chart has arbitrarily small compact
+polycylinder neighborhoods $K$, in holomorphic coordinates, with the
+following property. Write $\mathcal B(K)$ for the Banach algebra of
+continuous functions on $K$ holomorphic on its interior with the supremum
+norm. For matrices $A,C$ sufficiently close to $A_0,C_0$ over
+$\mathcal B(K)$ and satisfying $AC=0$, there is a projection $L(A,C)$
+on $\mathcal B(K)$ with kernel the image of $A$ and range a fixed closed
+complement $W$. The projection is uniformly bounded and depends
+holomorphically on the perturbation.
+\end{lem}
+\begin{proof}
+Analytification of the polynomial presentation is exact. Complete it to
+a finite local free resolution of $\OO/\im A_0$ at the chosen point and
+shrink the coordinate neighborhood so it is exact there. This uses
+coherence and regularity of the local analytic ring. Douady's
+privileged-neighborhood theorem for the coherent quotient gives arbitrarily
+small $K$ on which this free resolution is direct exact after taking the
+$\mathcal B(K)$ complex \cite[\S7, no.~1, Proposition~2, p.~55, and
+no.~4, Theorem~1, pp.~62--63]{douady}.
+Direct exactness gives closed complemented images and split kernels. We choose closed complements $E_0'$ of $\ker A_0$ in the
+source, $E_1'$ of $\ker C_0$ in its source, and $W$ of $\im A_0$ in
+the target. At $A_0,C_0$ the two maps
+\[
+ \begin{aligned}
+ E_0'\oplus E_1'&\longrightarrow\text{source of }A,&
+                 (u,v)&\longmapsto u+Cv,\\
+ E_0'\oplus W&\longrightarrow\mathcal B(K),&
+                 (u,w)&\longmapsto Au+w
+ \end{aligned}
+\]
+are invertible. Both stay invertible in operator norm on a small
+neighborhood by the Neumann series. Since $AC=0$, the first isomorphism
+shows that $\im A=AE_0'$. The $W$-component of the inverse of the second
+map, viewed in $\mathcal B(K)$, is the claimed projection. Both its norm
+bound and its holomorphic dependence follow from the same Neumann series.
+\end{proof}
+
+\begin{cor}[Closedness in a varying row]\label{cor:idealcontinuity}
+Suppose the projective ideals converge as in Lemma~\ref{lem:family}. A locally uniform limit of
+holomorphic functions in their respective analytic ideal sheaves belongs to the limiting analytic
+ideal. If the row is independent of an extra variable $s$, a jointly holomorphic function whose
+$s$-slices belong locally to the row image has jointly holomorphic local lifts. For a family
+specialized at $s=s_0$, the closedness assertion applies provided the limiting specialized row and
+relation matrix are exact at the row source.
+\end{cor}
+\begin{proof}
+Choose a privileged $K$ inside a slightly larger Stein coordinate neighborhood. A holomorphic function
+locally in the ideal lifts through the row on the larger neighborhood by Cartan's theorem B for the
+coherent relation sheaf \cite{gr}. Its restriction to $K$ lies in the Banach image. The complementary
+projections of Lemma~\ref{lem:division} converge in norm, so they annihilate the limit on $K$. When the row is independent of $s$, we fix its source complement on $K$. The inverse from the row image to this
+complement applied to the $\mathcal B(K)$-valued holomorphic family gives coefficients holomorphic in
+$s$. Evaluation on the interior makes them jointly holomorphic. For varying specialized rows use the
+two perturbed isomorphisms in Lemma~\ref{lem:division} on the specified slice. Exactness there for the
+limit and the identity $AC=0$ for the nearby matrices are precisely their hypotheses.
+\end{proof}
+
+\begin{lem}[The transverse fiber]\label{lem:specialfiber}
+If the limiting ideal is $J\C[y,\xi]$, the restrictions of the limiting row and relation matrix to
+$\xi=0$ present $J$ and its relations. On every privileged transverse polycylinder $D_0$ the
+complementary projections of the nearby specialized rows are bounded and holomorphic in the wide normal
+parameter near zero, uniformly for sufficiently late indices.
+\end{lem}
+\begin{proof}
+In the limiting quotient $(\C[y]/J)[\xi]$, multiplication by $\xi$ is injective,
+also when $\C[y]/J$ has nilpotents. The two-term resolution of $\C[y,\xi]/(\xi)$
+then gives vanishing of its positive Tor groups with the quotient. We may therefore
+tensor a free resolution presenting the quotient with $\C[y,\xi]/(\xi)$ and retain
+exactness in positive degrees. In particular the specialized row generates $J$, and
+the specialized relation matrix generates its kernel. This includes $J=(1)$, when
+the limiting quotient is zero.
+
+We can now use Lemma~\ref{lem:division} on a privileged transverse polycylinder for
+this presentation. The two inverses in that lemma are bounded on one neighborhood of
+the limiting matrices. The second inverse defines the holomorphic projection even when
+the row coefficients vary independently. For the actual specialized matrices $AC=0$,
+so its kernel is exactly the row image.
+\end{proof}
+\begin{example}[Why exactness on the slice is needed]
+For $(y,\xi-t)\subset\C[y,\xi]$ the fiber at $\xi=0$ is the unit ideal if $t\ne0$ and becomes $(y)$
+when $t=0$. Here multiplication by $\xi$ on the limiting quotient is zero. In
+Lemma~\ref{lem:specialfiber} its injectivity is exactly what prevents this jump.
+\end{example}
+
+\section{Boundary concentration at the critical scale}\label{sec:geometry}
+\subsection{The exceptional directions}
+Suppose that \eqref{eq:tail} fails. We can choose integers $L\to\infty$ and unit
+vectors $q\in D_L$ for which $K=\sqrt L\,\|Tq\|\to\infty$. Put $t=\|Tq\|$ and $f=Tq/t$.
+Then $0<t\le\|T\|$, $f\in\M$, and the Taylor expansions of both $q$ and $f$ start in degree
+at least $L$. We keep this sequence through Section~\ref{sec:division}, passing to subsequences
+as necessary. We use the scales
+\begin{equation}
+ H=L^{-1/2},\qquad A=K^{1/4},\qquad \nu=K^{-1/4},\qquad
+ \eta=HK^{1/2},\qquad \varepsilon=HK^{3/4}.\label{eq:scales}
+\end{equation}
+These choices give $H=o(\eta)$, $\eta=o(\varepsilon)$, $\varepsilon/t=K^{-1/4}$ and $L\varepsilon^2=K^{3/2}$. Since $t$ is bounded, $\varepsilon\to0$. The
+beta integral on degree $n$ gives the expectation of $1-|z|^2$ against normalized squared modulus as
+$(\beta+1)/(n+b+\beta+1)$. Thus $\int(1-|z|^2)|f|^2d\mu\le C/L$. Fix $C_0$ large enough that the collar
+$1-|z|^2\le C_0H^2$ carries at least three quarters of the mass of $|f|^2d\mu$.
+
+We equip the Hilbert point of $X$ with the projective metric from Section~\ref{sec:schemes}. On each of finitely many smaller frame patches of the unit sphere we choose a smooth semialgebraic unitary $G(e)=(G'(e),e)$ with
+bounded first derivatives. Gram--Schmidt gives such frames after selecting a nonvanishing minor. For
+$x=re$, put $h=\sqrt{1-r^2}$, $\omega=Ah^2$ and
+\[
+ P_x(y,\xi)=re+G(e)(hy,\omega \xi),\qquad \Theta_x=P_x^{-1}[X].
+\]
+Here $\xi$ is the last affine coordinate. Write $V(\Theta)$ for the fundamental vector of translation
+by one in $\xi$. Call a center exceptional in its patch if $\|V(\Theta_x)\|\ge\nu$.
+
+\begin{lem}[Cover at the defect scale]\label{lem:bad}
+In the collar, the angular projections of the exceptional centers lie within $C\eta$ in
+$d_K(e,e')=|1-\langle e,e'\rangle|^{1/2}$ of a union $\mathcal L$ of a uniformly bounded number of
+horizontal Lipschitz spheres as in Proposition~\ref{prop:horizontalcover}. In particular $h_{\mathcal
+L}(x)=\inf_{e'\in\mathcal L}|1-\langle x,e'\rangle|\le C(H^2+\eta^2)$ there. Every convergent sequence
+of wide Hilbert points of nonexceptional centers has affine limiting ideal $J\C[y,\xi]$ for an ideal
+$J\subset\C[y]$.
+\end{lem}
+\begin{proof}
+Embed projective space by $\iota([u])=uu^*/\|u\|^2$ in a finite-dimensional real Euclidean space. On
+the exceptional graph $(e,h,H\iota(\Theta_x))$ the auxiliary coordinates have diameter $O(H)$. The
+embedding $\iota$ induces a metric comparable to the chosen projective metric, uniformly by
+compactness. For a tangent to a smooth fiber stratum we claim
+\[
+ |\Im\langle\dot e,e\rangle|\le C\eta\big(|\dot e|+|\dot h|+H\|\dot\Theta_x\|\big).
+\]
+In $P_x^{-1}\dot P_x$ remove the last translation with coefficient $c=(\dot r+r\langle\dot
+e,e\rangle)/\omega$. The other translations cost $O(|\dot e|/h)$. The linear part is $D_h^{-1}G^*\dot G
+D_h+D_h^{-1}\dot D_h$ with $D_h=\operatorname{diag}(h,\ldots,h,Ah^2)$. As $Ah\le\sqrt{C_0}AH\to0$,
+$h/\omega=1/(Ah)\le1/h$ and $\dot\omega/\omega=2\dot h/h$, its norm is $O((|\dot e|+|\dot h|)/h)$. The
+projective action gives the same bound for its fundamental vector, uniformly by compactness. The
+derivative of $\Theta_x$ is the action of $-P_x^{-1}\dot P_x$, and $\|cV\|=|c|\|V\|$ by holomorphicity.
+Now $|c|\ge r|\Im\langle\dot e,e\rangle|/\omega$ and $\omega/(H\nu),\omega/(h\nu)\le C AH/\nu=C\eta$,
+proving the claim. These graphs are semialgebraic with $H,A,\nu$ as independent positive parameters.
+Proposition~\ref{prop:horizontalcover} applies uniformly to their fibers. For $x$ in the collar use $1-r\le C
+H^2$ to get the second assertion.
+
+At a nonexceptional limit, continuity and $\nu\to0$ give $V=0$. Lemma~\ref{lem:translation} gives the
+assertion for the entire limiting ideal.
+\end{proof}
+
+\subsection{A holomorphic cutoff}
+\begin{lem}[Mass at exceptional centers]\label{lem:cut}
+The exceptional centers in the collar carry $o(1)$ mass for $|f|^2d\mu$.
+\end{lem}
+\begin{proof}
+An empty family has zero mass. Otherwise fix $1/2<\rho<1$ and use the holomorphic functions $s,A_j$ of
+Appendix~\ref{sec:annkernel}. For $h_0=h_{\mathcal L}$ they satisfy
+\[
+ \Re s\ge c|s|,\quad |s|\asymp h_0^\rho,\quad |N^ls|\le C_l h_0^{\rho-l},\quad
+ |\bar z_j-A_j|\le C\sqrt{h_0},\quad |N^l A_j|\le C_l h_0^{1/2-l}\ (l\ge1).
+\]
+Put $r_*=1-\varepsilon^2$, $g=h_0+\varepsilon^2$, $G=A_j(r_*z)$, and
+$\chi=(1+s(r_*z)/\varepsilon^{2\rho})^{-1}$. They are holomorphic past the closed ball. Since
+$1-r_*\langle z,e\rangle=1-r_*+r_*(1-\langle z,e\rangle)$ and the last summand has nonnegative real
+part, $h_0(r_*z)\asymp g(z)$. It follows by differentiation that
+\[
+ \Re\chi\ge c|\chi|\asymp(\varepsilon^2/g)^\rho,\quad
+ |N^l\chi|\le C_l(\varepsilon^2/g)^\rho g^{-l},\quad
+ |\bar z_j-G|\le C\sqrt g,\quad |N^lG|\le C_l g^{1/2-l}\ (l\ge1).
+\]
+Indeed each factor $N^l s(r_*z)/(\varepsilon^{2\rho}+s(r_*z))$ costs $O(g^{-l})$.
+
+For $a$ holomorphic past the ball, the operator $A_a=DM_aD^{-1}$ on $B$ satisfies
+\[
+ A_a=\sum_{l=0}^k\binom{k}{l} M_{N^la}(1+N)^{-l},\qquad A_a\M\subset\M .
+\]
+The identity follows by the product rule. Taylor polynomials converge together with these derivatives
+uniformly on the closed ball, so invariance follows from polynomial invariance in the source norm.
+Since $tf=P_{\M}M_{z_j}q$ and $q\perp\M$, the $L^2(\mu)$ pairing gives
+\[
+ t\langle f,A_\chi f\rangle=\langle q,\bar z_j A_\chi f-A_{G\chi}f\rangle .
+\]
+In the last difference the multiplier of $(1+N)^{-l}f$, up to $\binom{k}{l}$, is
+\[
+ (\bar z_j-G)N^l\chi-\sum_{p=1}^l\binom lp (N^pG)N^{l-p}\chi .
+\]
+Its absolute value is at most $C_l\varepsilon^{2\rho}g^{1/2-\rho-l}\le C_l\varepsilon^{1-2l}$,
+including $l=0$. Each inverse Euler factor on $f$ costs $(1+L)^{-l}$, and $\|(A_\chi-M_\chi)f\|\le
+C\sum_{l=1}^k(L\varepsilon^2)^{-l}$. Taking real parts gives
+\[
+ \int(\Re\chi)|f|^2d\mu\le C\left(\varepsilon/t+(L\varepsilon^2)^{-1}\right)=o(1).
+\]
+By Lemma~\ref{lem:bad}, $h_0(x)=o(\varepsilon^2)$ uniformly on the exceptional set. There $\Re\chi\ge
+c'>0$, and it is nonnegative on the whole ball. In particular the exceptional mass is
+$O(K^{-1/4}+K^{-3/2})$ by \eqref{eq:scales}.
+\end{proof}
+
+\subsection{Sampling a common profile}\label{sec:profile}
+Write $n=b-1$ and $\delta(z)=1-|z|^2$. The collar has $\mu$-volume tending to zero,
+so the part where $|f|<1$ contributes $o(1)$ to its $|f|^2d\mu$-mass. Lemma~\ref{lem:cut}
+removes the exceptional centers. Since we used only finitely many frame patches, we can
+pass to a subsequence and fix one patch containing a set $E_L$ of remaining centers
+where $|f|\ge1$ and $m_L=\int_{E_L}|f|^2d\mu\ge c>0$.
+We choose $x$ with probability measure $m_L^{-1}\mathbf1_{E_L}|f(x)|^2d\mu(x)$.
+For $\delta=\delta(x)$ the thin chart and its limiting domain are
+\[
+ \Psi_x(y,s)=(r+\delta s)e+\sqrt\delta\,G'(e)y,\qquad
+ \Omega=\{(y,s)\in\C^n\times\C:\ell(y,s)=1-|y|^2-2\Re s>0\}.
+\]
+For each compact $\Lambda\Subset\Omega$, when $L$ is sufficiently large in terms of $\Lambda$,
+\begin{equation}
+ \int_{E_L}u(\Psi_x(y,s))\,d\mu(x)\le C\ell(y,s)^{-\beta-1}\int u\,d\mu
+ \qquad((y,s)\in\Lambda,\ u\ge0).\label{eq:sampling}
+\end{equation}
+Here $C$ is independent of the compact set. To see this, put
+$\delta'=1-|r+\delta s|^2-\delta|y|^2$. Both $\delta'/\delta$ and $d\delta'/d\delta$
+tend uniformly to $\ell$ on $\Lambda$. At fixed $\delta$ the map in the angular variable
+tends to the identity in $C^1$. On a sufficiently small patch in a convex angular
+coordinate chart it is injective with Jacobian bounded below. Changing variables in
+$\delta^\beta(1-\delta)^{b-1}d\delta\,dS(e)$ proves \eqref{eq:sampling}.
+
+We compare $f$ to $v_x=f-t^{-1}(M_{z_j}-x_j)q$. The latter belongs to $Q'$ because
+$P_\M M_{z_j}q=tf$ and $P_\M q=0$. Define
+\[
+ F_x=(f\circ\Psi_x)/f(x),\qquad V_x=(v_x\circ\Psi_x)/f(x),\qquad
+ W_x=\delta^{-k}(D^{-1}f)\circ\Psi_x/f(x).
+\]
+The denominator $|f(x)|^2$ in a squared norm cancels the density in our choice of $x$.
+Since $|\Psi_x-x|\le C_\Lambda H$ and $H/t=K^{-1}$, \eqref{eq:sampling} gives
+\begin{equation}
+ \mathbb E|F_x|^2\le C\ell^{-\beta-1},\qquad
+ \mathbb E|F_x-V_x|^2\le C_\Lambda K^{-2}\ell^{-\beta-1}.\label{eq:residual}
+\end{equation}
+
+\begin{lem}[Tangential and normal derivatives]\label{lem:derivative}
+For $g=D^{-1}f$ and integers $j,l\ge0$, put $p=j+l$ and $a=j/2+l-k$. If $a\ge0$, then
+\[
+ \int_{\B_b}\delta(z)^{2a}
+ \left\|\nabla^p g(z)|_{(z^\perp)^j\times(\C^b)^l}\right\|_{\rm HS}^2\,d\mu(z)
+ \le C_{b,\beta,k,j,l}\|Dg\|_{B}^2 .
+\]
+Consequently the expected squared local $L^2$ norms of all order-$2k$ derivatives of $W_x$ are bounded
+on each compact $\Lambda\Subset\Omega$.
+\end{lem}
+\begin{proof}
+Circle invariance separates homogeneous degrees. Unitary invariance and irreducibility on each
+symmetric power make the spherical form a scalar relative to its sphere norm. Evaluate it on $z_1^m$.
+For $m\ge p$ the spherical integrand, apart from $(m!/(m-p)!)^2$, is
+$|\zeta_1|^{2(m-p)}(1-|\zeta_1|^2)^j$. The law of $u=|\zeta_1|^2$ on the sphere is
+$(b-1)(1-u)^{b-2}du$. Relative to the squared norm of $z_1^m$ the sphere ratio is therefore
+$O((1+m)^{2p-j})$. The radial ratio is
+\[
+ \frac{\mathrm B(m-p+b,\beta+2a+1)}{\mathrm B(m+b,\beta+1)}
+       =O((1+m)^{-2a}).
+\]
+The product costs $(1+m)^{2k}$, the squared multiplier of $D$. Lower degrees have zero derivative when
+$m<p$. Approximation proves the inequality for $g$. For $\partial_y^\gamma\partial_s^l W_x$ with
+$|\gamma|+l=2k$, the chart provides $\delta^{|\gamma|/2+l-k}$, a nonnegative exponent. At
+$z=\Psi_x(y,s)$ every nominally tangential unit direction has a component along $z$ of size
+$O_\Lambda(\sqrt{\delta})$. Replacing $h$ tangential factors by these components supplies the extra
+factor $\delta^{h/2}$ required by the same inequality with $(j,l)=(|\gamma|-h,l+h)$. Since
+$\delta(z)\asymp_\Lambda\delta(x)$, \eqref{eq:sampling} and integration in $(y,s)$ prove the assertion.
+\end{proof}
+
+\begin{lem}[Simultaneous selection]\label{lem:sample}
+We can choose centers $x_m$ whose wide Hilbert points converge to a scheme with affine ideal
+$J\C[y,\xi]$, and obtain holomorphic functions $F,U$ on $\Omega$ with the following properties. The functions
+$F_{x_m},V_{x_m}$ converge to $F$ locally uniformly, $F(0,0)=1$, and $F$ grows at most polynomially in
+$|y|+|\Im s|$ on each slab $1/j\le\ell\le j$, with a single exponent for all slabs. Moreover
+\begin{equation}
+ F(0,(1-2^j)/2)\longrightarrow0.\label{eq:deep}
+\end{equation}
+If $P_m$ is the Taylor polynomial of $W_{x_m}$ at zero through total degree $2k-1$, then
+$U_m=W_{x_m}-P_m\to U$ on compacta and $F=\partial_s^kU+P_*$ for a polynomial $P_*$ of degree at most
+$2k-1$.
+\end{lem}
+\begin{proof}
+The holomorphic maps
+\begin{equation}
+ T_{a,v}(y,s)=(y+a,s-\langle y,a\rangle-|a|^2/2+iv)\label{eq:heis}
+\end{equation}
+preserve $\ell$ and have Jacobian one. Using coordinates $(y,\Im s,\ell)$, take a bounded closed box
+with $|\Re y_i|,|\Im y_i|,|\Im s|\le2$ on each slab and enlarge it to bounds $3$ and depths
+$[1/(2j),2j]$. Translates of the smaller box with $a\in(\Z+i\Z)^n$, $v\in\Z$ cover the slab. Round $y$
+first and then the corrected imaginary coordinate. This gives $|a|+|v|\le C(1+|y|+|\Im s|)^2$. Give the
+squared $L^2$ norm on each enlarged translate the weight $\gamma_j(1+|a|+|v|)^{-B_0}$ with $B_0>2b+2$.
+By \eqref{eq:residual} the sum of expected weighted norms of $F_x$ is bounded for each finite list of
+boxes once the collar is small enough. Here $\gamma_j>0$ is chosen summably small, since volumes and
+depths are independent of the translation. Include the terms $2^{j(\beta+1)/2}|F_x(0,(1-2^j)/2)|^2$.
+Their expectations sum to a finite number. Include the order-$2k$ derivatives of $W_x$ on a compact
+exhaustion, with positive weights chosen to make the bounds of Lemma~\ref{lem:derivative} summable.
+
+For list length $m$, choose an index far enough that all its bounds apply and that adding $m$ times the
+box-weighted squared norms of $F_x-V_x$ on this list costs at most one in expectation. This follows
+from $K\to\infty$ even for the box-dependent constants. Some center has total at most twice the common
+bound. Interior mean-value estimates after \eqref{eq:heis} give a bound $C_j(1+|a|+|v|)^{B_0/2}$ on
+each smaller box for $F_x$, and local convergence to zero for the residual. Montel's theorem and the
+deep-point terms prove the assertions about $F$, including \eqref{eq:deep}. Compactness and
+Lemma~\ref{lem:bad} give the limit of the wide points. The chosen derivative bounds and the interior
+mean-value inequality bound the order-$2k$ derivatives of $W_{x_m}$ on compacta. The segment hull of a
+compact set and zero lies compactly in the convex $\Omega$. Taylor's integral remainder therefore
+bounds $U_m$ there, and a subsequence converges to $U$ with all its derivatives.
+
+With $r_m=|x_m|$, $\delta_m=1-r_m^2$, $N_y=\sum y_i\partial_{y_i}$, the exact affine Euler identity is
+\[
+ F_{x_m}=\big[r_m\partial_s+\delta_m(1+N_y+s\partial_s)\big]^k W_{x_m}.
+\]
+The operator applied to $U_m$ tends to $\partial_s^kU$. Applied to $P_m$ it yields polynomials of
+bounded degree which converge locally, hence coefficientwise. Their limit is $P_*$. This argument does
+not bound the coefficients of $P_m$ itself.
+\end{proof}
+
+\section{Ideal membership and the adjoint equations}\label{sec:division}
+We use the same centers and the same Hilbert point in two limits. From the Euler derivatives
+of functions in the ideal we recover the class of $F$ modulo the transverse ideal. From functions
+in $Q'$ we recover differential equations for that very same $F$. The Fourier argument in
+Section~\ref{sec:freq} needs both conclusions for a single function.
+
+\subsection{Taylor coefficients of the complementary projection}
+On a privileged transverse polycylinder $D_0$, write $\Pi_0$ for the fixed complement projection of
+Lemma~\ref{lem:specialfiber}, and $\Pi_m(\xi)$ for its holomorphic perturbations. The central variable
+changes by $\xi=s/A_m$ between the two scales. The Taylor polynomial subtracted in
+Lemma~\ref{lem:sample} has bounded degree but its coefficients may grow. We control those coefficients after rescaling by $A_m^{-1}$. The estimate uses only $A_m^{-1}\to0$.
+
+\begin{lem}[Finite-parameter Taylor bound]\label{lem:noether}
+Suppose $G(\theta,u)$ is holomorphic near $(\theta_0,0)\in\C^l\times\C$. There are an integer $M$ and a sufficiently small product neighborhood on which
+\[
+ \sup_{|u|\le r}|G(\theta,u)|\le C\max_{0\le j\le M}|a_j(\theta)|,\qquad
+ G(\theta,u)=\sum_{j\ge0}a_j(\theta)u^j .
+\]
+If $\theta_m\to\theta_0$, $\lambda_m>0$ tends to zero, and $c_mG(\theta_m,\lambda_m\zeta)$ is bounded on a
+fixed disk about zero, its $(M+1)$st $\zeta$-derivative tends to zero uniformly on each fixed compact
+$\zeta$-set. Both conclusions are uniform locally in an extra interior parameter whenever the initial bound
+is uniform in that parameter.
+\end{lem}
+\begin{proof}
+In the local ring at $\theta_0$ the ascending chain of ideals
+$(a_0)\subset(a_0,a_1)\subset\cdots$ stabilizes. Choose $M$ at stabilization and let
+$\mathfrak a$ be the extension of $(a_0,\ldots,a_M)$ to the joint local ring in $(\theta,u)$.
+For every $N$ the Taylor polynomial of order $N-1$ belongs to $\mathfrak a$, so the
+class of $G$ in the quotient by $\mathfrak a$ is divisible by $u^N$. Krull intersection
+\cite[Ch.~10]{am} makes this class zero. We can therefore write $G=\sum_{j=0}^M a_j h_j$.
+Taking a smaller product neighborhood on which the holomorphic $h_j$ are bounded gives
+the first estimate.
+
+Now apply Cauchy's inequality on the fixed disk in $\zeta$ to
+$c_mG(\theta_m,\lambda_m\zeta)$. It gives $|c_m a_j(\theta_m)|\le C_j\lambda_m^{-j}$
+for $0\le j\le M$. The first estimate bounds $|c_mG(\theta_m,u)|$ by $C'\lambda_m^{-M}$
+on a disk in $u$ whose radius is independent of $m$. Cauchy's estimate on a smaller
+concentric disk gives the same bound for its derivative of order $M+1$. Differentiating
+in $\zeta$ supplies the factor $\lambda_m^{M+1}$, leaving $O(\lambda_m)$ on each fixed
+compact $\zeta$-set. We include any extra interior parameters in $\theta$ to obtain the
+local uniformity.
+\end{proof}
+
+\begin{prop}[Membership at nonzero central frequencies]\label{prop:membership}
+At every point of $\Omega$ there is a privileged transverse polycylinder $D_0$ about its $y$-coordinate
+such that $\Pi_0 F(\cdot,s)$ is a $\mathcal B(D_0)$-valued polynomial in $s$ on
+$U_{D_0}=\{s:\sup_{D_0}|y|^2+2\Re s<1\}$. In particular $\partial_s^{m_0}F$ takes values in the row
+image there for some integer $m_0$ depending on the cylinder.
+\end{prop}
+\begin{proof}
+Fix $(y_0,s_0)\in\Omega$ and choose $D_0$ so small that $s_0\in U_{D_0}$. In the wide chart
+$\xi=\lambda_m s$ with $\lambda_m=1/A_m\to0$. On a disk about $s_0$, and for all sufficiently large
+$m$,
+\[
+ \Pi_m(\lambda_m s)[P_m(\cdot,s)]
+      =-\Pi_m(\lambda_m s)[U_m(\cdot,s)]\ \longrightarrow\ -\Pi_0[U(\cdot,s)] .
+\]
+Indeed $P_m+U_m=W_{x_m}$ is the normalized pullback of $D^{-1}f_m\in[I]$. For each fixed $m$
+approximate it in its original kernel norm by polynomials of $I$. On the physical compact image
+convergence is uniform. Each polynomial pullback is in the specialized row image. Boundedness of the
+projection gives the equality. Operator-norm convergence and local uniform convergence give the limit
+in $\mathcal B(D_0)$ uniformly on smaller disks.
+
+The polynomial $P_m(y,s_0+u/\lambda_m)$ has degree at most $2k-1$. Denote the Euclidean norm of its
+coefficient vector by $d_m$. If infinitely many $d_m$ vanish, the preceding limit gives $\Pi_0 U=0$
+on this disk. Otherwise discard finitely many indices and write
+$P_m(y,s_0+u/\lambda_m)=d_m p_{\mathbf v_m}(y,u)$, where $p_{\mathbf v_m}$ has unit coefficient
+vector $\mathbf v_m$. Pass to a subsequence on which $\mathbf v_m\to\mathbf v_*$. For a wide row
+with coefficients $\mathbf a$, a scalar $b_0$, a coefficient vector $\mathbf v$, and an interior point $y$, set
+\[
+ G(\mathbf a,b_0,\mathbf v,y;u)
+      =\big(\Pi_{\mathbf a}(b_0+u)[p_{\mathbf v}(\cdot,u)]\big)(y).
+\]
+The matrices are bounded-degree polynomials. Their coefficients give finitely many complex parameters.
+The inverse used in forming the projection depends holomorphically on these parameters near the limit,
+as in Lemma~\ref{lem:division}. Evaluation is jointly holomorphic at interior points by the Cauchy
+formula. Thus $G$ is a holomorphic germ even if one uses new coordinates for the privileged
+polycylinder. Let $\mathbf a_m$ be the coefficients of the $m$th wide row. With
+\[
+ \theta_m(y)=(\mathbf a_m,\lambda_m s_0,\mathbf v_m,y),\qquad \zeta=s-s_0,
+\]
+the projected polynomial at $y$ is $d_mG(\theta_m(y),\lambda_m\zeta)$. Its bound on a fixed
+$\zeta$-disk is uniform for $y$ near $y_0$. Applying Lemma~\ref{lem:noether} near
+$(\lim_m\mathbf a_m,0,\mathbf v_*,y_0)$ gives a single $M$ there and an $O(\lambda_m)$ bound
+on the $(M+1)$st derivative on smaller disks. Passing to the limit gives
+$\partial_s^{M+1}\Pi_0[U(\cdot,s)](y)=0$. In the case of a zero subsequence this also holds with $M=0$.
+The identity theorem extends the equation to the connected interior of $D_0$, and
+continuity gives it on $D_0$. Holomorphy in $s$ extends it throughout $U_{D_0}$. Finally
+$F=\partial_s^kU+P_*$ and $\Pi_0$ is independent of $s$. The assertion follows with
+$m_0\ge\max(M+1,2k)$. All orders here are local in $D_0$ and uniform over its imaginary translates.
+\end{proof}
+
+\subsection{The adjoint equations}
+\begin{prop}[Equations from orthogonality]\label{prop:dual}
+Let wide affine ideals at centers $x_m$ converge to a cylinder on $J$, with tangential scale
+$\sqrt{\delta_m}$ and normal scale $A_m\delta_m$, where $A_m\to\infty$, $\delta_m=1-|x_m|^2\to0$. If
+$v_m\in Q'$ and $(v_m\circ\Psi_{x_m})/c_m\to V$ locally uniformly for nonzero scalar normalizations
+$c_m$, then for every $p(y)=\sum_\gamma p_\gamma y^\gamma\in J$ there is $a\ge\deg p$ with
+\begin{equation}
+ \mathcal D_a(p)V:=\sum_\gamma\overline{p_\gamma}\,\partial_y^\gamma\partial_s^{a-|\gamma|}V=0 .\label{eq:dualop}
+\end{equation}
+In particular $F$ of Lemma~\ref{lem:sample} satisfies all these equations.
+\end{prop}
+\begin{proof}
+For $v\in Q'$ and $P\in I$, the formal analytic identity $P(Z)^*Dv=0$ follows by pairing with
+polynomials $h$, since $\langle v,D(Ph)\rangle_B=0$. Each such pairing involves finitely many
+coefficients. The series for $Dv$ is holomorphic on the ball regardless of its global norm. In the
+Bergman norm $Z_i^*=(N+\lambda)^{-1}\partial_i$. Put $L_h=(N+\lambda)_h$. Commuting $\partial_i$
+through a polynomial in $N$ gives
+\[
+ L_h(Z_i^*-\bar c)=\big[\partial_i-\bar c(N+\lambda+h-1)\big]L_{h-1}.
+\]
+
+By Lemma~\ref{lem:family} choose wide polynomials $q_m(y,\xi)$ in the rescaled ideals converging
+coefficientwise to $p(y)$ with degree bounded by $H_0$. Then $p_m(y,s)=q_m(y,s/A_m)$ has the same limit
+and degree bound. In the rotated frame the physical polynomial
+$P_m(z)=p_m(z'/\sqrt{\delta_m},(z_b-r_m)/\delta_m)$ belongs to the rotated $I$. Use $v=v_m$ in the
+formal identity. The normalized pullback of $\delta_m^k Dv_m$ converges to $\partial_s^kV$ by the
+affine Euler formula, with convergence of all derivatives on compacta. Apply $\delta_m^{H_0} L_{H_0}$
+to $P_m(Z)^*$ on this input. Commuting successive factors gives, with one factor of $\delta_m$ allotted
+to each position, $\partial_{y_i}$ at a tangential position. At a centered last-coordinate position the
+resulting operator is
+\[
+ \partial_{z_b}-r_m(N+\lambda+j)
+      =(1-r_ms)\partial_s-r_m(N_y+\lambda+j),\qquad 0\le j<H_0 .
+\]
+This uses $1-r_m^2=\delta_m$. Each unused position gives $\delta_m(N+\lambda+j)\to\partial_s$.
+Coefficients and their derivatives stay bounded locally in every such finite product. Every term with a
+last-coordinate position has a scalar coefficient tending to zero, since $p_m\to p(y)$. The remaining
+terms tend precisely to $\mathcal D_{H_0+k}(p)V$. The polynomial approximants exist on this same
+sequence for every fixed $p$. Apply this result to $v_m=v_{x_m}$ and $c_m=f_m(x_m)$ from
+Lemma~\ref{lem:sample} to obtain the equations for $F$.
+\end{proof}
+
+\section{A coercivity inequality for the Gaussian equations}\label{sec:fock}
+On $\C^n$ let $d\gamma=\pi^{-n}e^{-|z|^2}\,dV$. For $K>0$, $R\ge1$, write
+\begin{equation}
+ W_R(z)=(1+|z|^2/R^2)^{-K},\qquad
+ \|g\|_R^2=\int_{\C^n}|g|^2W_R\,d\gamma .\label{eq:cutweight}
+\end{equation}
+For $p=\sum_\nu p_\nu z^\nu$ write $p^\sharp(\partial)=\sum_\nu\overline{p_\nu}\partial^\nu$. If $L$ is
+a polynomial ideal, $g\in L\OO$ locally means that $g$ is a holomorphic combination of ideal generators
+near each point, with all multiplicities retained.
+
+\begin{thm}[Weighted Fischer coercivity and uniqueness]\label{th:fock}
+For every nonzero proper affine ideal $L$ choose a complete polynomial row $\Phi=(p_1,\ldots,p_t)$ and
+its sampled metric $G_0$ as in \eqref{eq:affgram}. We can choose the sampling length so that for each
+$K>0$ there are $C_{L,K}$ and $R_{L,K}$ with the following property. For every $R\ge R_{L,K}$ and every
+entire $g$ locally in $L\OO$ with $\|g\|_R<\infty$,
+\begin{equation}
+ \|g\|_R\le C_{L,K}
+ \left(\int_{\C^n}|(p_j^\sharp(\partial)g)_j|^2_{G_0^{-1}}\,W_R\,d\gamma\right)^{1/2}.
+ \label{eq:coercive}
+\end{equation}
+Consequently, for any affine ideal $L$, if $g\in L\OO$ locally, $\|g\|_1<\infty$ for some $K$, and
+$p^\sharp(\partial)g=0$ for all $p\in L$, then $g=0$.
+\end{thm}
+
+For instance $e^{z^2/2}$ on $\C$ has bounded Gaussian-weighted modulus but infinite ordinary Fock norm.
+The factor $W_R$ allows precisely this kind of growth when $K$ is large enough.
+We divide $g$ holomorphically and estimate its coefficients in the metric that will occur in
+Gaussian integration by parts. For the local division we use the two-ball theorem of
+Ding, Fang and Tang \cite[Theorem~C]{dft}.
+
+\subsection{Complete presentations and their sampled metrics}
+We may take $L$ nonzero and proper. The zero and unit ideals in Theorem~\ref{th:fock} are
+immediate. Let $\mathcal L$ be the ideal sheaf of its scheme-theoretic closure in $\PP^n$,
+so its affine ideal is $L$. Use the complete presentation of \cite[Proposition 4.3]{dft},
+restricted to this chart, and write its polynomial matrices as
+\[
+ E_n\xrightarrow{d_n} E_{n-1}\longrightarrow\cdots
+ \longrightarrow E_1\xrightarrow{d_1} E_0\xrightarrow{\Phi} E_{-1}=\OO .
+\]
+We write $d_0=\Phi$. On the affine chart $E_q$ is trivial. Its projective bundle is a
+direct sum of copies of $\OO(-D_q)$. Denote its coefficient fiber by $\C^{r_q}$. Each
+column space comes from all global sections of the preceding kernel at its chosen twist.
+The degrees $D_q$ are chosen uniformly regular over the associated proper Hilbert or Quot
+family, as in that proposition. More explicitly, with $\mathcal K_0=\mathcal L$ and
+$\mathcal K_q=\ker d_{q-1}$ for $q\ge1$, take
+\[
+ V_q=H^0(\PP^n,\mathcal K_q(D_q)),\qquad
+ E_q=V_q\otimes\OO(-D_q),\qquad d_q=\text{untwisted evaluation}.
+\]
+The degrees are nondecreasing. Each $\mathcal K_q(D_q)$ is generated by its sections. Thus
+$\im d_q=\mathcal K_q$ as sheaves, while the last source can still have relations. After
+removing the common target twist the polynomial degree of the $q$th matrix is at most
+$D_q-D_{q-1}$. Fix bases once in these complete section spaces. The analytic complex is
+exact at the intermediate terms and $\Phi$ generates $L$ on the affine chart. A zero
+coefficient stage may be omitted.
+
+For a sampling length $\rho\ge1$ define smooth Hermitian forms recursively at $a\in\C^n$ by
+\begin{equation}
+ G_{-1}=1,\qquad
+ G_q(a)=\int_{B_1}d_q(a+\rho u)^*G_{q-1}(a)d_q(a+\rho u)\,d\mu(u),
+ \label{eq:affgram}
+\end{equation}
+where $\mu$ is probability volume. The preceding metric is frozen at $a$. Independence of
+the columns as polynomials makes each nonzero-stage form positive definite. Write
+$\|h\|_{q,R}^2=\int |h(z)|_{G_q(z)}^2 W_R\,d\gamma$, also for forms using the Euclidean
+form norm.
+
+\begin{lem}[Uniform affine lifting]\label{lem:weightedlift}
+There is a sampling length $\rho$ for the chosen presentation of $L$ such that, for each
+$K>0$, there is a constant $C_{L,K}<\infty$ with the following property. For every
+$R\ge1$ and every entire $b$ locally in $L\OO$ with $\|b\|_R<\infty$, there is an entire
+vector $h$ with
+\begin{equation}
+ \Phi h=b,\qquad \|h\|_{0,R}\le C_{L,K}\|b\|_R .
+ \label{eq:weightedlift}
+\end{equation}
+For fixed $K$ and presentation, the same $C_{L,K}$ works for all $R\ge1$.
+\end{lem}
+We keep the two length parameters separate. We choose $\rho$ once to control the curvature of the coefficient metric. Later we let $R$ grow in the scalar weight.
+
+\begin{prop}[Uniform two-ball division for normalized rows]\label{prop:complete}
+For each prescribed output radius $s>0$ there are $\Lambda(s)>s$ and $C(s)$ such that all
+normalized matrices of all the nonzero stages admit two-ball $L^2$-division with these
+constants, for every affine center and positive sampling length.
+\end{prop}
+\begin{proof}
+Fix a stage $q$ and put $B_q=G_q(a)^{1/2}$, with $B_{-1}=1$. By the definition of
+$G_q(a)$ the columns of $A_q(u)=B_{q-1}d_q(a+\rho u)B_q^{-1}$ are orthonormal in
+$L^2(B_1,\mu)$. These are columns of polynomials of bounded degree. We thus have
+coefficient compactness for the tuple of all the $A_q$, and column independence
+persists at every limiting tuple. We verify the other hypothesis of the two-ball theorem,
+namely constancy of the dimensions of the homogeneous images at each degree.
+
+Homogenize $A_q$ to degree $D_q-D_{q-1}$, setting $D_{-1}=0$. Translation and scaling
+in the affine chart come from the projective automorphism
+\[
+ [Z_0:Z']\longmapsto[Z_0:aZ_0+\rho Z'] .
+\]
+Multiplication by $B_{q-1}$ changes a constant frame in a direct sum of line bundles
+of the same twist. Multiplication by $B_q^{-1}$ changes the basis of the complete space
+of sections. The column span at degree $D_q$ thus comes from the proper Hilbert or Quot
+family for which we chose the regularity degree. The image of this family in the
+Grassmannian of section spaces is closed \cite[Proposition~4.8]{dft}. As no column is
+lost in the limit, a limiting span is again the complete space of sections of a kernel
+in that family. By uniform regularity its polynomial image vanishes below the source
+shift $D_q$ and has dimension $P_q(m)$ at every $m\ge D_q$, where $P_q$ is the common
+Hilbert polynomial \cite[Lemma~4.4 and Theorem~4.10]{dft}. This applies also when the
+points $a$ go to infinity.
+
+After removing the common target twist we therefore have a compact family of homogeneous
+matrices of fixed size and degree with constant image dimensions. Theorem~C of \cite{dft}
+now supplies a radius $\Lambda_q(s)>s$ and an $L^2$ constant $C_q(s)$ for all these matrices.
+The datum must belong to the analytic image on $B_{\Lambda_q(s)}$, and its holomorphic
+lift is defined on $B_s$. There are finitely many stages. Taking the largest input radius
+and the largest constant proves the proposition, since we may restrict a datum on the
+larger ball to any of the smaller input balls.
+\end{proof}
+
+\begin{lem}[Metric and derivative bounds]\label{lem:gram}
+In the actual coefficient metrics \eqref{eq:affgram}, the maps $d_q$ have uniformly bounded
+pointwise norm, $\|\Theta(G_q)\|_{\rm Nak}\le C/\rho^2$, and $G_q(a)$ and $G_q(z)$ are
+comparable on $|z-a|\le s\rho$ with a constant depending only on the presentation and $s$.
+At stage zero the metric controls every jet of the generating row as in \eqref{eq:alljets}.
+\end{lem}
+\begin{proof}
+To estimate the metric on the full affine chart, write $G_q(a)=F(a)^*F(a)$. For
+$v\in\C^{r_q}$ the vector $F(a)v$ is the polynomial
+\[
+ d_0(a+\rho u_0)d_1(a+\rho u_1)\cdots d_q(a+\rho u_q)v
+\]
+in the independent variables $u_0,\ldots,u_q$, with the product $L^2$ norm. Its derivative
+in the center satisfies $\rho\,\del_{a_j}F(a)v=\sum_{l=0}^q\del_{u_{l,j}}F(a)v$. Each
+sample derivative is bounded on this fixed polynomial space. Consequently
+$\|\del_{a_j}F(a)v\|\le C\rho^{-1}\|F(a)v\|$. From $\del G=F^*\del F$ and
+$\bar\del_k\del_jG=(\del_k F)^*\del_jF$ one obtains, in the metric's own norm, relative
+first and mixed second derivative bounds $C/\rho$ and $C/\rho^2$. The formula
+$\Theta(G)=\bar\del(G^{-1}\del G)$ then bounds the curvature, including its Nakano form, by
+$C/\rho^2$. Integration of the first derivative bound compares $G_q(a)$ and $G_q(z)$ in
+both directions on $|z-a|\le s\rho$, with constants depending on $s$. Evaluation at zero in
+the last sample variable also gives $\|d_q(z)v\|_{G_{q-1}(z)}\le C\|v\|_{G_q(z)}$. At stage
+zero, differentiated evaluation gives
+\begin{equation}
+ |(\del^\alpha\Phi)(z)v|\le C_\alpha\rho^{-|\alpha|}|v|_{G_0(z)}
+       \qquad(0\le|\alpha|\le \deg\Phi).
+ \label{eq:alljets}
+\end{equation}
+Equivalently, if the row has degree $D_0$, orthogonality of the sample monomials on the unit ball gives
+\[
+ |v|_{G_0(z)}^2=\sum_{|\alpha|\le D_0}
+ \frac{n!\,\rho^{2|\alpha|}}{\alpha!(n+|\alpha|)!}
+               |(\partial^\alpha\Phi)(z)v|^2.
+\]
+This is the finite-jet identity of \cite[(6.6)]{dft}. At higher stages it is the use of
+\emph{independent} sample points in the preceding product that gives positive metrics even
+when consecutive matrices compose to zero. Bounds on all matrix components of the curvature
+in a $G_q$-orthonormal fiber basis bound the Nakano quadratic form after a fixed dimension
+factor. All constants in these bounds are independent of $\rho$.
+\end{proof}
+
+\subsection{Global lifting on the full affine chart}
+\begin{proof}[Proof of Lemma~\ref{lem:weightedlift}]
+
+We now fix $\rho$. By Lemma~\ref{lem:gram} we can take it so large that at every stage the negative part of the Nakano curvature is bounded by half the Euclidean Gaussian curvature. The scalar potential
+\[
+ \varphi_R(z)=|z|^2+K\log(1+|z|^2/R^2)
+\]
+has Levi form at least that of $|z|^2$. Hence the metrics $G_q e^{-\varphi_R}$ have a
+common strictly positive Nakano lower bound. On the complete Euclidean K\"ahler space, the
+$L^2$ Dolbeault estimate gives $\bar\del u=\xi$, $\|u\|_{q,R}\le C\|\xi\|_{q,R}$, for each
+closed $E_q$-valued form of positive antiholomorphic degree \cite[Theorem~8.4, pp.~33--34]{dem}. We apply the $(n,j)$ estimate by wedging a $(0,j)$-form with the unit parallel holomorphic
+volume form. The estimate is uniform in $R$ and applies to distributionally closed
+square-integrable data.
+
+\emph{Local lifts in the weighted norms.}
+On the input ball $B(a,\Lambda(s)\rho)$ the constant matrices $B_j=G_j(a)^{1/2}$ compare
+the varying fiber norms to ordinary ones. In addition, multiplication by the nonvanishing
+holomorphic scalar
+\[
+ m_a(z)=\exp(-|a|^2/2-\langle z-a,a\rangle)
+\]
+removes the linear part of the Gaussian, since $|m_a(z)|^2e^{-|z-a|^2}=e^{-|z|^2}$. The
+remaining Gaussian factor and its reciprocal are bounded on this ball. The ratio
+$W_R(z)/W_R(a)$ is bounded above and below there uniformly in $a,R$, since $|\nabla\log
+W_R|\le K/R$. Apply the preceding two-ball estimate in $u=(z-a)/\rho$ to $m_a B_{q-1}$
+times a holomorphic image datum, then undo the gauge and the constant changes of basis.
+This yields a holomorphic lift on $B(a,s\rho)$ with coefficient norm bounded by a constant
+times the datum norm on the input ball, in the actual metrics and weight. The Jacobians of
+the coordinate change cancel in the two norms. The bound may depend on $\Lambda(s)$ and the
+now fixed $\rho$ but is independent of $a,R$.
+
+\emph{Global correction.}
+To sum the local estimates over $\C^n$, we take a Euclidean lattice and a subordinate smooth partition $\chi_i$ of unity on balls of radius $2\rho$
+about $a_i$, with $|\nabla\chi_i|\le C/\rho$. Fixed enlargements have bounded overlap. For
+each tuple $I=(i_0,\dots,i_q)$ of distinct increasing indices with intersecting cover
+balls, anchor at $a_{i_0}$. Choose $s_n>5$ and then $s_{q-1}>\Lambda(s_q)+5$. The input
+ball for $I$ of radius $\Lambda(s_q)\rho$ lies in every codimension-one face's output ball
+of radius $s_{q-1}\rho$, since the anchors are at most $4\rho$ apart. Local division first
+produces $c_{0,i}$ with $\Phi c_{0,i}=b$. On successive output balls choose $c_{q,I}$ with
+$d_q c_{q,I}=(\delta_{\rm C} c_{q-1})_I$, where $\delta_{\rm C}$ is the alternating \v Cech
+difference. Face inclusions make the difference holomorphic on the whole input ball. It
+belongs to the image sheaf by exactness and $\delta_{\rm C}^2=0$, with the first difference
+killed by $\Phi$. Extend the cochains by alternation and by zero on repeated indices. The
+sum over increasing relevant tuples of squared output norms of $c_{q,I}$ is at most
+$C_q\|b\|_R^2$. At $q=0$ this follows from bounded overlap of the input balls. At later
+levels, each face has a bounded number of relevant cofaces, so the local lift estimate
+gives the bound by induction.
+
+With $\alpha_i=\bar\del\chi_i$ form
+\[
+ \eta_q=\sum_{i_0,\ldots,i_q}\chi_{i_0}\alpha_{i_1}\wedge\cdots
+       \wedge\alpha_{i_q}\,c_{q,i_0\ldots i_q}.
+\]
+Each summand extends by zero from its output ball. This is a locally finite sum with
+$\|\eta_q\|_{q,R}\le C'_q\|b\|_R$, by the squared-sum bounds, bounded overlap and the
+cutoff derivative bounds. The identities $\sum\chi_i=1$, $\sum\alpha_i=0$ give
+$\Phi\eta_0=b$ and $d_q\eta_q=\bar\del\eta_{q-1}$. Indeed the face deleting $i_0$
+contributes $\bar\del\eta_{q-1}$ and all other faces sum to zero. The top form is closed.
+Put $\xi_n=\eta_n$ and, for $q=n,\ldots,1$, solve $\bar\del u_q=\xi_q$ by the preceding
+complete-space estimate and set $\xi_{q-1}=\eta_{q-1}-d_q u_q$. We have
+$\bar\del\xi_{q-1}=d_q(\eta_q-\xi_q)=0$ because the latter difference is zero at the top or
+is $d_{q+1}u_{q+1}$. To track the estimate, if $\|\xi_q\|_{q,R}\le b_q\|b\|_R$, the global
+solution bound and boundedness of $d_q$ give
+$\|\xi_{q-1}\|_{q-1,R}\le(C'_{q-1}+C_{\mathrm{map}}C_{\dbar}b_q)\|b\|_R$. Starting with
+$b_n=C'_n$ gives a finite bound $b_0=C_{L,K}$. The local division constants may depend on
+the chosen $\rho$ and the comparisons of $W_R$ on the input balls may depend on $K$.
+All these bounds are uniform in $R$ and enter only this finite recursion. Distributional holomorphy
+implies holomorphy, and $\Phi \xi_0=b$. This proves \eqref{eq:weightedlift}.
+\end{proof}
+
+\subsection{Gaussian integration by parts}
+For a multiindex $\eta$ put
+\[
+ \mathfrak D^\eta g(z)=
+   \big[(\del_w-\bar z)^\eta g(w)\big]_{w=z}.
+\]
+For each $\eta$ there is $C_{\eta,K}$ independent of $R\ge1$ such that
+\begin{equation}
+ \|\mathfrak D^\eta g\|_R\le C_{\eta,K}\|g\|_R .
+ \label{eq:centeredjet}
+\end{equation}
+Indeed apply the interior derivative estimate on the unit ball to the holomorphic function
+$v\mapsto e^{-|z|^2/2-\langle v,z\rangle}g(z+v)$ at $v=0$. This bounds
+$e^{-|z|^2}|\mathfrak D^\eta g(z)|^2$ by $C_\eta\int_{B(z,1)}|g(w)|^2 e^{-|w|^2}dV(w)$.
+After multiplication by $W_R(z)$ and integration, comparability on unit balls and Fubini
+give \eqref{eq:centeredjet}.
+
+\begin{proof}[Proof of Theorem~\ref{th:fock}]
+Use $h$ from Lemma~\ref{lem:weightedlift} for $b=g$ and write $\Phi=(p_1,\ldots,p_t)$. For
+a scalar $\psi\in C^\infty_c(\C^n)$, Gaussian integration by parts gives the exact identity
+\begin{equation}
+ \int (\Phi h)\,\overline{g}\,\psi\,d\gamma
+ =\sum_{\alpha}\frac{1}{\alpha!}\int(\bar\del^\alpha\psi)
+       \sum_{j=1}^t h_j\,\overline{(\del^\alpha p_j)^\sharp(\del)g}\,d\gamma .
+ \label{eq:gaussadjoint}
+\end{equation}
+Here $\bar\del^\alpha$ denotes the ordinary repeated derivatives in $\bar z$, and the sum
+ends at the polynomial degree. On a monomial $z^\nu$, use $z^\nu
+e^{-|z|^2}=(-1)^{|\nu|}\bar\del^\nu e^{-|z|^2}$ and shift the derivatives onto $\bar
+g\psi$. Holomorphy removes all derivatives of $h$. The binomial coefficients in the product
+rule give $1/\alpha!$ times the coefficients of $\del^\alpha p_j$. In particular only
+$p_j^\sharp(\del)g$ occurs when $\alpha=0$.
+
+For each $\alpha$, expand the polynomial $\del^\alpha p_j$ at the integration point $z$.
+Summing over $j$ \emph{before} taking norms gives the exact expression
+\begin{equation}
+ \sum_j h_j(z)\,\overline{(\del^\alpha p_j)^\sharp(\del)g(z)}
+ =\sum_\eta\frac{(\del^{\alpha+\eta}\Phi)(z)h(z)}{\eta!}\,
+                  \overline{\mathfrak D^\eta g(z)} .
+ \label{eq:rowjet}
+\end{equation}
+Combined with \eqref{eq:alljets} and \eqref{eq:centeredjet}, its $L^1(W_R d\gamma)$ norm is
+at most $C\|h\|_{0,R}\|g\|_R$ uniformly in $R$ for every $\alpha$. In particular small
+eigenvalues of $G_0$ cost no inverse powers of the center coordinate. The sampled row
+controls exactly the combinations of the coefficients appearing in \eqref{eq:rowjet}.
+
+Choose $\psi=W_R\chi(z/M)$, where $0\le\chi\le1$ is smooth, compactly supported and one near the unit
+ball. For every nonzero multiindex $\alpha$,
+\[
+ |\bar\partial^\alpha\psi|\le C_{\alpha,K,\chi}(R^{-1}+M^{-1})W_R
+ \qquad (R,M\ge1).
+\]
+Indeed derivatives of $W_R$ cost $O(R^{-|\alpha|})W_R$ by scaling, and the corresponding cutoff
+derivatives cost $O(M^{-|\alpha|})$. The term of order zero in \eqref{eq:gaussadjoint} is the pairing
+of $h$ with the column $\mathbf r(g)=(p_j^\sharp(\partial)g)_j$. Write $\|\mathbf
+r(g)\|_{G_0^{-1},R}^2=\int |\mathbf r(g)|_{G_0^{-1}}^2 W_R\,d\gamma$. For finiteness, apply
+\eqref{eq:rowjet} with $\alpha=0$ at $z$ to an arbitrary unit vector in the $G_0(z)$-norm. Take the
+supremum over this unit sphere, then use \eqref{eq:alljets} and \eqref{eq:centeredjet}. Cauchy--Schwarz
+in the dual metrics bounds the zero-order term by $\|h\|_{0,R}\|\mathbf r(g)\|_{G_0^{-1},R}$. All
+positive orders together cost at most $C(R^{-1}+M^{-1})\|h\|_{0,R}\|g\|_R$. Since $\Phi h=g$, the
+global lift \eqref{eq:weightedlift} and dominated convergence as $M\to\infty$ give
+\[
+ \|g\|_R^2\le C_{L,K}\|g\|_R\|\mathbf r(g)\|_{G_0^{-1},R}
+           + (C'_{L,K}/R)\|g\|_R^2 .
+\]
+Both constants are independent of $R$. Take $R\ge\max(1,2C'_{L,K})$ and absorb the last term. This
+proves \eqref{eq:coercive}. When $\mathbf r(g)=0$ it gives $g=0$ by positivity of $W_R$. A bound
+$|g(z)|e^{-|z|^2/2}\le C(1+|z|)^A$ gives $\|g\|_1<\infty$ upon taking $K>A+n$. The comparison $W_R\le
+R^{2K}W_1$ justifies the same argument at large $R$.
+\end{proof}
+
+For a single generator $p=z-a$ in one variable, the stage-zero sample form is
+$G_0(z)=|z-a|^2+\rho^2/2$. The undifferentiated term is $g'-\bar a g$ and the differentiated cutoff
+term contains $g$. This example explains why the dual metric remains useful at a zero of the generator.
+
+For any polynomial ideal $L$, entire functions locally in $L\OO$ are precisely the compact-open limits
+of polynomials in $L$. Closedness on privileged polydisks gives one inclusion by
+Corollary~\ref{cor:idealcontinuity}. For the converse lift through a polynomial generating row globally
+by Cartan's theorem B on $\C^n$ and approximate the entire coefficients by their Taylor polynomials.
+Thus Theorem~\ref{th:fock} also gives the entire-function formulation of Gaussian uniqueness used in
+\cite[Proposition~4.2]{bd}.
+
+\section{Central frequencies and the conclusion of the proof}\label{sec:freq}
+\begin{prop}[Uniqueness on the Siegel domain]\label{prop:unique}
+Let $n\ge1$, let $J\subset\C[y_1,\ldots,y_n]$ be an ideal, and let $f$ be holomorphic on $\Omega$.
+Suppose that $f$ has the slab bound of Lemma~\ref{lem:sample} and satisfies \eqref{eq:deep} with $f$ in
+place of $F$. Assume that near every point there is a privileged transverse polycylinder $D$ and an
+integer $m=m(D)$ such that $\partial_s^m f(\cdot,s)$ belongs to the Banach row image of $J$ for every
+$s$ with $\sup_D|y|^2+2\Re s<1$. If, for each $p\in J$, one has $\mathcal D_{a(p)}(p)f=0$ for some
+$a(p)\ge\deg p$, then $f(0,0)=0$.
+\end{prop}
+\begin{proof}
+For $z=(y,t+iv)$
+write $\widehat f(y,t,\tau)=\mathcal F_{v\to\tau}(f(y,t+iv))$, with convention $\widehat
+h(\tau)=\int e^{-iv\tau}h(v)\,dv$ on Schwartz functions and inverse transform
+$(2\pi)^{-1}\int e^{iv\tau}\widehat h(\tau)\,d\tau$. The domain for $t$ is $t<(1-|y|^2)/2$.
+For a holomorphic function $\del_s=\del_{\Re s}=(1/i)\del_v$, which corresponds to
+multiplication by $\tau$. Slab growth makes these Fourier transforms tempered at each
+$y,\Re s$, locally uniformly in the other variables. Derivatives satisfy the same type of
+local bounds by Cauchy's estimate or in the sense of distributions. If the Fourier
+transform of $v\mapsto f(0,iv)$ is supported at zero, the distribution theorem for
+one-point support makes this function a polynomial in $v$ \cite{horm}. Holomorphy then
+makes $f(0,s)$ a polynomial in $s$ throughout $\Re s<1/2$. By \eqref{eq:deep} it is zero.
+Suppose henceforth that $f(0,0)\ne0$. There is a $\tau_0\ne0$ in this Fourier support. The distribution may have no atom at $\tau_0$. We localize in shrinking intervals about $\tau_0$ and translate each localized function so that its normalized limit is nonzero.
+
+\smallskip\noindent\emph{Localization away from frequency zero.}
+Choose smooth compactly supported cutoffs $\chi_j$ equal to one near $\tau_0$ with supports
+shrinking to $\{\tau_0\}$ in a fixed compact interval disjoint from zero. Define
+$g_j=\chi_j((1/i)\del_v)f$ by central convolution with the inverse Fourier transform. For a
+window with inverse transform $k_j$ the function is
+\[
+ g_j(y,s)=\int_{\R} k_j(v')\, f(y,s-iv')\,dv'.
+\]
+The integral converges uniformly on compact product neighborhoods because $k_j$ is Schwartz
+and $f$ has polynomial growth on each fixed slab. Cauchy estimates on a slightly larger
+neighborhood justify differentiation there, so $g_j$ is holomorphic. On $y=0$, $\Re s=0$,
+it cannot vanish identically. Its Fourier transform there is $\chi_j\widehat f$ and
+$\chi_j=1$ near the support point $\tau_0$.
+
+We claim that $g_j(\cdot,s)$ belongs locally to $J\OO$ for every $s$. Fix a transverse
+polycylinder on which the membership hypothesis gives a derivative order $m$.
+For a fixed $s$ satisfying the depth condition, the same condition holds at every
+imaginary translate $s-iv'$. We may express $g_j$ as the convolution of $\partial_s^m f$
+with the inverse transform of $\chi_j(\tau)/\tau^m$. The latter kernel is Schwartz
+since the support of $\chi_j$ avoids zero. On a small privileged box in the slice, all
+the translated derivatives lie in the same Banach row image. Equivalently one may lift
+them on a slightly larger Stein box by Cartan B and restrict the lifts. The row image
+is closed by Lemma~\ref{lem:division}. The norms of the derivatives on the box grow
+at most polynomially in $|v'|$ by the slab bound and Cauchy's inequality. Hence the
+convolution converges in the Banach space and belongs to its closed row image. Here
+the one choice of $m$ works throughout the convolution.
+
+The equations \eqref{eq:dualop} pass through central convolution. On a common frequency
+interval away from zero define $\del_s^{-1}$ by a smooth multiplier equal to $1/\tau$ on
+the interval. On functions with that spectral support it is a two-sided inverse commuting
+with the derivatives under consideration. We may therefore write the equations for $g_j$ as
+\begin{equation}
+ p^\sharp(\del_y\del_s^{-1})g_j=0,\qquad
+ p^\sharp(Y)=\sum_\alpha\bar p_\alpha Y^\alpha,\quad p\in J .
+ \label{eq:band}
+\end{equation}
+Each $g_j$ has polynomial growth on the depth-one level, with a single exponent independent
+of $j$, because the Schwartz convolution of a function bounded by a fixed polynomial has
+that same type of bound. Its constant may depend on $j$.
+
+\smallskip\noindent\emph{Recentring on a fixed depth level.}
+We normalize on the level of depth one. Parametrize this level by $(a,v)\mapsto (a,-|a|^2/2+iv)=T_{a,v}(0,0)$. Write $\rho(a,v)=|a|+\sqrt{|v|}$. Choose a
+fixed integer $P$ sufficiently large that, for every $j$,
+\[
+ \frac{|g_j(T_{a,v}(0,0))|}{(1+\rho(a,v))^P}\longrightarrow0
+ \qquad\text{as }\rho(a,v)\to\infty .
+\]
+The common growth exponent allows this. Let $(a_j,v_j)$ attain its strictly positive maximum. Define
+\[
+ V_j=\frac{g_j\circ T_{a_j,v_j}}{g_j(T_{a_j,v_j}(0,0))},\qquad
+ J_j=\{p(y+a_j):p\in J\}.
+\]
+Now $V_j(0,0)=1$ and, on depth one,
+\begin{equation}
+ |V_j(T_{a,v}(0,0))|\le C_P(1+\rho(a,v))^P .
+ \label{eq:common}
+\end{equation}
+Indeed direct composition gives
+\[
+ T_{a,v}T_{b,w}=T_{a+b,\,v+w-\Im\langle b,a\rangle}.
+\]
+The correction to the central parameter has modulus at most $|a||b|$. Thus $1+\rho$ at a
+product is at most $C(1+\rho_1)(1+\rho_2)$, and the maximum property gives
+\eqref{eq:common} after division. The new $s$ argument depends on $y$. For joint membership
+before this pullback, use a fixed privileged $K$ and its row-image projection near any
+point. It annihilates all the slices on a small disk. The bounded inverse on the row
+complement in Lemma~\ref{lem:division} then gives coefficients holomorphic in $s$ with
+values in $\mathcal B(K)$. On the interior they are jointly holomorphic, as in
+Corollary~\ref{cor:idealcontinuity}. The pullback of the row for $J$ now generates the
+translated ideal $J_j$. Also $\del_{y_l}(g\circ T_{a,v})=((\del_{y_l}-\bar
+a_l\del_s)g)\circ T_{a,v}$, so \eqref{eq:band} holds for $V_j$ and every polynomial in
+$J_j$. Central frequency support is unchanged by \eqref{eq:heis}.
+
+\smallskip\noindent\emph{A common bound for analytic continuation in the central variable.}
+Estimate \eqref{eq:common} extends with uniform constants to each fixed depth slab. We need the bound on the entire central line in order to take its Fourier transform after passage to the limit. At fixed $y$,
+write $\sigma=\Re s+|y|^2/2$. The Cauchy--Riemann equation in Fourier variables is
+$\del_\sigma\widehat{V_j}=\tau\widehat{V_j}$. The spectra lie in a fixed compact interval.
+Multiplying there by $e^{-\sigma\tau}$ shows that the product is independent of $\sigma$ as
+a distribution. More explicitly multiplication by an auxiliary cutoff equal to one near the
+common spectral interval makes multiplication by $e^{-\sigma\tau}$ legitimate for compactly
+supported distributions. Testing the resulting differential equation against a smooth test
+function makes its derivative zero. Thus the value at $\sigma$ is the convolution of the
+depth-one values at that $y$ with the inverse transform of $e^{\sigma\tau}\chi(\tau)$,
+where a fixed smooth compactly supported $\chi$ equals one around the common interval.
+These kernels have uniformly bounded Schwartz seminorms when $\sigma=(1-\ell)/2$ ranges
+over compact intervals. This gives a common polynomial bound in $|y|+|\Im s|$ on each slab,
+and also bounds central derivatives there. Existence and differentiability of the
+distribution family on each interior interval in $\sigma$ follow from holomorphy and the
+original slab bounds for each $j$. Montel's theorem gives $V_j\to V$ locally uniformly
+after selection, with $V(0,0)=1$. At each fixed $y,\Re s$ local convergence and the common
+polynomial bound imply convergence against Schwartz functions in $v$. Thus the Fourier
+transform of $V$ there is supported in $\{\tau_0\}$.
+
+\smallskip\noindent\emph{Passage to a single frequency and a single ideal.}
+We pass to a subsequence along which the projective closures of the translated ideals $J_j$ converge in the Hilbert scheme. We denote the resulting affine ideal on $\C^n$ by $L$. Every $s$-slice of $V$ belongs locally to $L\OO$. To see this apply the
+presentation of Lemma~\ref{lem:family} to this Hilbert scheme in dimension $n$, and take a
+privileged $K$ for its limit. The projections of Lemma~\ref{lem:division} then converge in
+operator norm to the projection for $L$. On a slightly larger Stein polycylinder, each
+$V_j$ slice has a holomorphic lift through the $j$th generating row by Cartan B. Its
+restriction to $K$ is killed by the $j$th projection. Local uniform convergence gives the
+assertion. The fixed-complement argument then gives joint membership on smaller products.
+For any $p\in L$, take coefficientwise approximants $p_j\in J_j$ of some bounded degree
+$H$. From \eqref{eq:band}, clearing the inverse derivatives on the common interval gives
+$\mathcal D_H(p_j)V_j=0$. The exponents in the original equations may depend on $j$. On the
+common frequency band $\partial_s$ is invertible, so we can use this fixed $H$ even if
+those original exponents grow. Coefficientwise convergence and interior convergence of all
+derivatives now give
+\begin{equation}
+ \mathcal D_H(p)V=0\qquad(p\in L,\ H=H(p)).
+ \label{eq:limdual}
+\end{equation}
+
+We extract the highest central coefficient of $V$. The
+one-point support theorem and the common polynomial bound in $v$ imply, for each $y,\Re s$, that $e^{-\tau_0s}V(y,s)$ is
+polynomial in $v$ of uniformly bounded degree. In particular
+$\del_s^{A+1}(e^{-\tau_0s}V)=0$ on $\Omega$ for a fixed integer $A$. Each $s$ fiber is a
+connected half-plane. The polynomial coefficients in $s$ depend holomorphically on $y$,
+since they can be recovered using a fixed local point in the fiber, and these coefficients
+agree on overlaps. They are entire on $\C^n$. Let $l$ be the highest index with a nonzero
+coefficient. Then
+\[
+ (\del_s-\tau_0)^l V=e^{\tau_0s}g(y)
+\]
+with $g$ a nonzero entire function. This derivative still has local membership in $L\OO$
+and satisfies \eqref{eq:limdual}, since the row for $L$ is independent of $s$. Its value on
+the depth-one level obeys a polynomial bound by the preceding compact-frequency
+convolution, applied also with the multiplier $(\tau-\tau_0)^l$. Evaluating at $s=-|y|^2/2$
+gives, for some $C>0$ and $A'\ge0$,
+\begin{equation}
+ g\in L\OO\ \text{locally everywhere},\qquad
+ e^{-\tau_0|y|^2/2}|g(y)|\le C(1+|y|)^{A'},\qquad
+ \sum_\alpha\bar p_\alpha\,\tau_0^{-|\alpha|}\del_y^\alpha g=0
+ \quad(p\in L).
+ \label{eq:pure}
+\end{equation}
+If $\tau_0<0$ the Gaussian decay forces $g=0$ by Liouville's theorem, since $n\ge1$. If
+$\tau_0>0$ set $Y=\sqrt{\tau_0}\,y$, $\widetilde g(Y)=g(Y/\sqrt{\tau_0})$ and $\widetilde
+L=\{p(Y/\sqrt{\tau_0}):p\in L\}$. The derivatives under dilation satisfy
+\[
+ (p(\,\cdot\,/\sqrt{\tau_0}))^\sharp(\partial_Y)\,\widetilde g(Y)=
+ \sum_\alpha\bar p_\alpha\,\tau_0^{-|\alpha|}
+       (\partial_y^\alpha g)(Y/\sqrt{\tau_0}).
+\]
+Thus \eqref{eq:pure} gives local membership in $\widetilde L\OO$ and the Fischer equations
+for $\widetilde L$. The same dilation gives
+\[
+ e^{-|Y|^2/2}|\widetilde g(Y)|\le C_{\tau_0}(1+|Y|)^{A'} .
+\]
+For any $K>A'+n$, the radial integral $\int_1^\infty r^{2A'-2K+2n-1}\,dr$ converges.
+The pointwise bound and integration in polar coordinates therefore give
+\[
+ \|\widetilde g\|_1^2
+ =\int_{\C^n}|\widetilde g(Y)|^2(1+|Y|^2)^{-K}\,d\gamma(Y)<\infty .
+\]
+Theorem~\ref{th:fock} gives $\widetilde g=0$, hence $g=0$, contrary to the choice of $l$.
+\end{proof}
+
+
+\begin{proof}[Conclusion of the main estimate]
+If the half-order bound \eqref{eq:tail} failed, Lemma~\ref{lem:sample} would give $F(0,0)=1$.
+Propositions~\ref{prop:membership} and~\ref{prop:dual} give the ideal and adjoint hypotheses of
+Proposition~\ref{prop:unique} for that same $F$ and $J$. Applying that proposition gives $F(0,0)=0$, a contradiction. We have proved \eqref{eq:tail}. Proposition~\ref{prop:reduction} puts the scalar corner in
+$\Schat_{2\kappa,\infty}$ in every positive power kernel and in the logarithmic kernel. The degree-one
+realization for \eqref{eq:annthick}, Lemma~\ref{lem:square}, and Proposition~\ref{prop:ambient} now
+give \eqref{eq:maincorner}, \eqref{eq:maincomm}, the restriction estimate, and essential normality at
+every fixed radius. This proves Theorem~\ref{th:main}.
+\end{proof}
+
+\section{Localization for continuous boundary symbols}\label{sec:qual}
+We return to the fixed normal scale $\delta^{3/4}$ to prove compactness for all continuous symbols in the Bergman integral model. We can do this directly from Theorem~\ref{th:fixedcylinder}, without using the tail estimate \eqref{eq:tail}. Here $F\subset S$
+is the single closed set of Theorem~\ref{th:fixedcylinder}, and $B,\M,Q'$ are as in
+Section~\ref{sec:operator}.
+
+\subsection{The Toeplitz corner}
+Let $\Pi:L^2(\mu)\to B$ be the Bergman projection. For $a\in C(\overline{\B_b})$ write $\mathsf T_a=\Pi
+M_a|_B$, $\mathsf H_a=(1-\Pi)M_a|_B$. The normalized monomial shift weights are
+$\sqrt{(\gamma_j+1)/(|\gamma|+\lambda)}$. Consequently $[M_{z_j}^*,M_{z_j}]$ has norm $O((m+1)^{-1})$
+on degree $m$ and equals $\mathsf H_{\bar z_j}^*\mathsf H_{\bar z_j}$. Thus $\mathsf H_{\bar z_j}$ is
+compact while $\mathsf H_{z_j}=0$. The identity
+\[
+ \mathsf H_{ac}=\mathsf H_a\mathsf T_c+(1-\Pi)M_a\mathsf H_c
+\]
+and Stone--Weierstrass give compactness of $\mathsf H_a$ for every continuous $a$. Hence $\mathsf
+T_{ac}-\mathsf T_a\mathsf T_c$ is compact. A bounded weakly null sequence of holomorphic functions
+tends uniformly to zero on compacta by point evaluation and Montel's theorem. Symbols with compact
+support inside the ball therefore give compact Toeplitz operators, as do all continuous symbols
+vanishing on $S$ by uniform approximation. We obtain the unital $*$-homomorphism $\pi:C(S)\to\mathcal
+B(B)/\mathcal K(B)$ taking a boundary function to the class of any Toeplitz extension.
+
+Let $e$ be the Calkin class of $P_\M$ and put $\Gamma(a)=(1-e)\pi(a)e$. Polynomial boundary traces lie
+in $\ker\Gamma$. Indeed the corresponding original multipliers preserve $E_0$, and the comparisons
+$P_\M-P_{UE_0}\in\mathcal K$ and $UZ_jU^{-1}-M_{z_j}\in\mathcal K$ follow directly from the degree
+multipliers of Section~\ref{sec:operator} and the projection formula there. This argument uses no
+estimate for $T$.
+
+\begin{prop}[The fixed-scale profile]\label{prop:fixedprofile}
+Suppose $\Gamma(a)\ne0$ for a continuous symbol supported on a compact subset of $S\setminus F$. There
+would then exist a transverse affine ideal $J$ and a holomorphic function $f$ on $\Omega$ satisfying
+$f(0,0)=1$, the slab bound and axial decay \eqref{eq:deep}, and
+\[
+ \partial_s^{5k+4} f\in J\OO\quad\hbox{locally on }\Omega,\qquad
+ \mathcal D_{a(p)}(p)f=0\quad(p\in J)
+\]
+for integers $a(p)\ge\deg p$. The derivative order here is uniform over the transverse neighborhoods.
+\end{prop}
+\begin{proof}
+Extend $a$ continuously to a collar supported over a compact subset of $S\setminus F$. Put
+$T_a=P_{Q'}\mathsf T_a|_{\M}$. If this operator is noncompact, $|T_a|$ has a positive essential
+spectral value $t$. Spectral intervals about $t$ have infinite-dimensional range. Choose orthonormal
+$f_\nu$ in successively smaller such intervals inside $(t/2,2t)$ by selecting the next vector
+orthogonal to its predecessors, and take $q_\nu$ to be its image under the polar partial isometry.
+These are unit weakly null sequences and both $\|T_a f_\nu-tq_\nu\|$ and $\|T_a^*q_\nu-t f_\nu\|$ tend
+to zero. With $q'_\nu=P_{Q'}\mathsf T_{\bar a}q_\nu$, compactness of $\mathsf H_{\bar a}$ gives
+\begin{equation}
+ \|\bar a\,q_\nu-t f_\nu-q'_\nu\|_{L^2(\mu)}\to0,\qquad
+ \|a f_\nu\|_{L^2(\mu)}\ge t-o(1).\label{eq:toepres}
+\end{equation}
+Pass to a subsequence and a single frame patch with closure in $S\setminus F$ carrying $|f_\nu|^2d\mu$
+mass bounded below. This follows from the last inequality, boundedness of $a$ and a finite cover of its
+angular support. Local uniform decay puts that mass in any prescribed thin collar for all sufficiently
+large $\nu$. Discarding $|f_\nu(x)|<1$ costs at most the collar volume.
+
+Use the sampling measure of Section~\ref{sec:profile} on this patch and the affine charts $\Psi_x$.
+Estimate \eqref{eq:sampling} holds on every prescribed finite list of boxes for a sufficiently thin
+collar. After division by $f_\nu(x)$ the three functions $f_\nu,q_\nu,q'_\nu$ satisfy the expected
+squared bound $C\ell^{-\beta-1}$ there by \eqref{eq:sampling}. The residual in \eqref{eq:toepres} has
+the same bound multiplied by its squared $L^2(\mu)$ norm. Apply the box weights and the deep-point
+weights used in Lemma~\ref{lem:sample} to the triple and to the deep values of its first component. On
+list number $m$ add $m$ times the weighted residual norm, taking $\nu$ so large that its expectation is
+at most one. The same selection and interior mean-value proof yield limits $f,q,q'$ holomorphic on
+$\Omega$, with the asserted growth, decay and $f(0,0)=1$. The residual tends to zero locally in $L^2$
+on the selected charts. The centers converge after passage to a subsequence to $\zeta$ in the chosen
+closed patch. The symbol is continuous there, so
+\[
+ t f=\overline{a(\zeta)}q-q'.
+\]
+The corresponding wide charts have tangential and normal scales $\sqrt{\delta_\nu},\delta_\nu^{3/4}$,
+where $\delta_\nu=1-|x_\nu|^2$. Taking a further subsequence and applying
+Theorem~\ref{th:fixedcylinder} gives a cylindrical limiting ideal $J\C[y,\xi]$. The adjoint calculation
+of Proposition~\ref{prop:dual} applies to the two $Q'$-sequences, with ratio of normal scales
+$\delta_\nu^{-1/4}$. Their scalar relation gives the same equations for $f$.
+
+It remains to prove the asserted uniform order of ideal membership. Temporarily write
+$\delta=\delta_\nu$, $r=|x_\nu|$, and use the exponential chart $\Phi_x(y,s)=e^{\delta
+s}(x+\sqrt\delta\,G'(e)y)$. On compacta its affine-chart coordinates $(e^{\delta s}y,r(e^{\delta
+s}-1)/\delta)$ converge to $(y,s)$, so its normalized holomorphic limits are the same. In the wide
+coordinates this chart is
+\[
+ ((1+\delta^{3/4}B_\nu(s)/r)y,B_\nu(s)),\qquad B_\nu(s)=r(e^{\delta s}-1)/\delta^{3/4}.
+\]
+Fix a small privileged transverse polycylinder $K_0$ and a disk about $s_0$ with the compact product in
+$\Omega$. Use the row and relation matrices of Section~\ref{sec:schemes} at $((1+\delta^{3/4}B/r)y,B)$.
+At $B=0$ the limiting specialized complex is exact by Lemma~\ref{lem:specialfiber}. For $|B|<c$ the
+projection $\mathcal P_\nu(B)$ is holomorphic and bounded uniformly by Lemma~\ref{lem:division}. Then
+$L_\nu(s)=\mathcal P_\nu(B_\nu(s))$ converges to the fixed projection $\Pi_0$ on compact disks. On a
+disk of radius $c'\delta^{-1/4}$ about any bounded $s$, the parameter $|B_\nu|$ stays below $c$ if $c'$
+is sufficiently small. Cauchy's estimate gives $\|\partial_s^j L_\nu(s)\|\le C_j\delta^{j/4}$ on fixed
+disks.
+
+Write $u_\nu=D^{-1}f_\nu\in[I]$ and $c_\nu=f_\nu(x_\nu)$, so $|c_\nu|\ge1$ and
+$\|u_\nu\|_{\HH_b(\alpha)}$ is bounded. On the small physical product let
+\[
+ H_\nu=\frac{e^{\delta s}}{\delta^k c_\nu}u_\nu\circ\Phi_{x_\nu}.
+\]
+Then $L_\nu H_\nu=0$ by polynomial approximation on each physical compact. The chain rule gives
+$\partial_s^k H_\nu=e^{\delta s}(f_\nu\circ\Phi_{x_\nu})/c_\nu\to f$. Point evaluation in the original
+kernel and $1-|\Phi_x|^2\asymp\delta$ give $\|H_\nu(\cdot,s)\|_{\mathcal B(K_0)}\le
+C\delta^{-k-\gamma}$ with $\gamma=\alpha/2$ for $\alpha>0$, $\gamma=1/2$ for the logarithmic kernel. In
+the latter case use $1+\log(1/t)\le1/t$.
+
+Subtract the Taylor polynomial $P_\nu$ in $s-s_0$ through order $k-1$. Its Banach-valued coefficients
+are $O(\delta^{-k-\gamma})$ by Cauchy. The remainders converge on smaller disks to the $k$-fold
+primitive $H$ of $f$ with zero initial derivatives. Differentiate $L_\nu(H_\nu-P_\nu)=-L_\nu P_\nu$
+exactly $D_0=6k+4$ times. On the right at least $D_0-k+1$ derivatives hit $L_\nu$, giving the bound
+\[
+ C\delta^{(D_0-k+1)/4-k-\gamma}
+     =C\delta^{(k+5)/4-\gamma}=o(1).
+\]
+The left converges to $\Pi_0\partial_s^{D_0}H$, by holomorphic convergence on smaller disks. This
+proves $\Pi_0\partial_s^{5k+4}f=0$. The order is independent of $K_0,s_0$. The local bounded lifts of
+Section~\ref{sec:schemes} give joint membership. The identity extends to the full half-cylinder over
+$K_0$ by holomorphy in $s$.
+\end{proof}
+
+\begin{cor}[Continuous Toeplitz symbols]\label{cor:continuous}
+In the Bergman integral model $[P_\M,\mathsf T_a]$ is compact for every $a\in C(\overline{\B_b})$. In
+particular the qualitative projection-commutator assertion in the original scalar space follows from
+fixed-scale localization.
+\end{cor}
+\begin{proof}
+If a continuous symbol is supported in a compact subset of $S\setminus F$ and $\Gamma(a)\ne0$,
+Proposition~\ref{prop:fixedprofile} gives a profile with $f(0,0)=1$. Proposition~\ref{prop:unique}
+forces $f(0,0)=0$. It follows by uniform approximation, cutting off near $F$, that $\Gamma$
+annihilates every continuous function vanishing on $F$. We can thus regard it as a bounded
+linear map on $C(F)$, by the continuous extension theorem. Polynomial traces are dense
+in $C(F)$ by Theorem~\ref{th:fixedcylinder}, and $\Gamma$ kills each such trace. Hence
+$\Gamma=0$. Applying this also to $\bar a$ and taking adjoints gives the vanishing of the
+other corner in the Calkin algebra. Transporting the coordinate case back by $U$ and using
+the compact difference of the projections gives the assertion in the original Hilbert norm.
+
+\end{proof}
+
+If we start in a weighted Bergman space with $\beta>-1$, we may take $D=1$. Then the
+normalized holomorphic functions in the ideal are already bounded on compact subsets of the thin chart.
+Applying the local projections and passing to the limit puts $f$ in $J\OO$ directly. In this case the
+fixed-scale membership proof uses derivative order zero. In four-variable scalar Drury--Arveson space we may take $k=4$ for the qualitative estimate. The integral model then has
+$\beta=4$, its point-evaluation exponent in the source is $\gamma=1/2$, the derivative order is $24$,
+and the differentiated error is $O(\delta^{7/4})$. The proof requires only $\beta>-1$ and
+$(k+5)/4>\gamma$ at that step. For finite multiplicity, the exact degree-one realization in
+Section~\ref{sec:operator} transports scalar compactness to the vector module.
+
+\section{Sharpness and affine examples}\label{sec:examples}
+We first prove the two assertions of Remark~\ref{rem:sharpness}. We compute a self-commutator on a reducing subspace of a four-variable quotient, then count negative directions for the full matrix on a different quotient. The later examples examine what the Hilbert closure retains of polynomial powers and transverse jets.
+\subsection{A four-variable family of three-generator ideals}\label{sec:fourvar}
+Let $J_a=(u^2,uv,v^2-a(x,y)u)$ in the four-variable Drury--Arveson space on the unit ball.
+Its radical is $(u,v)$ because $u^2,v^3\in J_a\subset(u,v)$. Over $\C[x,y]$ the quotient
+has basis $1,u,v$. The relations give spanning. For independence, give the free module on
+these three elements the indicated multiplication table. All triple products of $u,v$
+vanish, so this defines an associative algebra satisfying the relations and realizes the
+three proposed basis elements. In particular $\kappa=2$ for all $a$.
+
+Inside the Hilbert quotient consider the functions of $x,y$ alone. They are orthogonal
+to the ideal, and form a reducing subspace for $S_x$ and $S_y$ isometric to $H^2_2$.
+On the normalized monomial $x^j y^{l-j}$, $0\le j\le l$, $l\ge1$, the self-commutator
+of $S_x$ therefore has eigenvalue
+\[
+ \frac{j+1}{l+1}-\frac{j}{l}=\frac{l-j}{l(l+1)}.
+\]
+For $0\le j\le l/2$ this is at least $1/(2(l+1))$. Counting those $j$ for
+$1\le l\le L$ gives at least $cL^2$ singular values above or equal to $1/(2(L+1))$.
+Given $m$, take $L$ comparable to $\sqrt m$ and large enough to count $m$ such monomials.
+We obtain $s_m\gtrsim m^{-1/2}$. The reverse inequality follows from \eqref{eq:maincomm},
+and $\sum_m s_m^2$ diverges.
+
+\subsubsection*{Direct control of the coordinate corner}
+For this family we can see the upper estimate directly. We compute with the weighted shifts in $x,y$, obtaining a bound for the coordinate corner and hence for its adjoint, the projected backward shift.
+Put $K'=(u^2,uv,v^3)$. In $(\overline{K'})^\perp$ the available normal
+monomials are $1,v,u,v^2$ in mutually orthogonal sectors. Multiplication by
+$v^2-au$ followed by projection to these sectors depends only on the
+coefficient of normal degree zero of its multiplier. Hence inside
+$(\overline{K'})^\perp$ the additional relation space is the closure of
+$\{v^2h-uah:h\in\C[x,y]\}$. The ideal closure is the orthogonal
+sum of $\overline{K'}$ and this relation space, by density of polynomials
+and the monomial basis for $K'$. Write $E=\overline{J_a}$ and $Q=E^\perp$.
+
+We first estimate the two tangential coordinates $\xi=x,y$. Let
+$H=H^2(\partial\B_2)$ with squared monomial norms
+$\|z^\alpha\|_H^2=\alpha!/(l+1)!$, $l=|\alpha|$, $z=(x,y)$.
+These are the spherical monomial integrals in two complex variables.
+Let $K$ be the positive diagonal operator on $H$ acting in base degree $l$
+by $K_l=\sqrt{2/(l+2)}$. The Drury--Arveson monomial norm gives an isometry
+on the two sectors carrying the relation,
+\[
+ u F+v^2 G\longmapsto (F,KG)\in H\oplus H .
+\]
+It extends onto $H\oplus H$ by polynomial density. In these coordinates the
+dense polynomial relation vectors are $Wh=(-a h,Kh)$.
+Write $N_0$ for the base degree operator and
+$\|h\|_{[s]}=\|(1+N_0)^s h\|_H$ for the corresponding Sobolev norm.
+Use the direct-sum norm for pairs. Since $K_l\ge(l+1)^{-1/2}$,
+\begin{equation}\label{eq:graphlow}
+ \|h\|_{[-1/2]}\le\|Wh\|_{H\oplus H}.
+\end{equation}
+
+Both tangential shifts and their adjoints preserve every normal sector,
+as well as $\overline{K'}$. Their adjoints on the two displayed sectors
+are $B=M_\xi^*$ and $B_2=(K M_\xi K^{-1})^*$, where the conjugated
+operator is initially defined on polynomials and extends boundedly by
+the isometry. In degree $l\ge1$,
+\[
+ B h_l=(l+1)^{-1}\partial_\xi h_l,\qquad
+ B_2 h_l=(K_l/K_{l-1})Bh_l .
+\]
+Both operators kill constants. Decompose $a=\sum_{j=0}^{\deg a}a_j$
+by homogeneous degree, with the empty sum understood for $a=0$.
+For $l\ge0$ set $Bh_0=0$. Differentiating yields
+\[
+ [B,M_{a_j}]h_l=
+ \frac{(\partial_\xi a_j)h_l-j a_j B h_l}{l+j+1}.
+\]
+The numerator maps to degree $l+j-1$ and has norm bounded by
+$C_{a_j}\|h_l\|_H$ since multiplication by a polynomial on the Hardy
+space of the sphere is bounded by its supremum there. The possible term
+with $l=j=0$ vanishes. Also, for $l\ge1$,
+\[
+ (B_2K-KB)h_l=
+ \frac{K_l^2-K_{l-1}^2}{K_{l-1}}B h_l,\qquad
+ \frac{K_l^2-K_{l-1}^2}{K_{l-1}}=-\frac{\sqrt{2}}{(l+2)\sqrt{l+1}} .
+\]
+The coefficient is $O((l+1)^{-3/2})$. At $l=0$ the difference is zero. For each fixed $j$ the
+outputs from different input degrees are orthogonal. Multiplying each squared estimate
+by the output weight $1+l+j-1$ and summing in $l$ bounds the squared
+$[1/2]$ norm by $C_{a_j}^2\sum_l(1+l)^{-1}\|h_l\|^2_H$.
+The estimate for the second difference follows with output degree
+$l-1$. Summing over the finitely many $j$ and applying
+\eqref{eq:graphlow} therefore gives
+\begin{align}
+ (B\oplus B_2)Wh-WBh
+     &=(-[B,M_a]h,(B_2K-KB)h),\nonumber\\
+ \|(B\oplus B_2)Wh-WBh\|_{[1/2]}&\le C_a\|Wh\|_{H\oplus H}.
+ \label{eq:graphsmoothing}
+\end{align}
+
+Let $Q^{\mathrm{base}}_{\ge L}$ consist of the vectors of $Q$ whose
+four sectors have no terms of base degree less than $L$. It has
+codimension at most $4\sum_{l=0}^{L-1}(l+1)=2L(L+1)$, whether or not
+$a$ is homogeneous. For $q$ in this subspace its components $q_{\rm act}$
+in the two relation sectors satisfy
+$\|q_{\rm act}\|_{[-1/2]}\le (L+1)^{-1/2}\|q\|$.
+The vector $Z_\xi q$ is perpendicular to $\overline{K'}$ since
+$Z_\xi^*$ preserves that space. Pair it with $Wh$ for a polynomial $h$.
+The vector $WBh$ belongs to the relation space, so
+\[
+ |\langle Z_\xi q,Wh\rangle|
+ =|\langle q_{\rm act},(B\oplus B_2)Wh-WBh\rangle|
+ \le C_a(L+1)^{-1/2}\|q\|\,\|Wh\| .
+\]
+The last inequality is Cauchy--Schwarz with the opposite Sobolev weights.
+Taking a supremum over the dense relation vectors gives
+$\|T_\xi q\|\le C_a(L+1)^{-1/2}\|q\|$.
+
+For $\xi=u,v$, each input monomial has normal exponents at most two and
+base degree at least $L$. On normalized monomials the coordinate weights
+are $\sqrt{(\alpha_\xi+1)/(|\alpha|+1)}\le\sqrt{3/(L+1)}$, and
+distinct input monomials have orthogonal images under one coordinate.
+This gives the same tail bound on the whole shift and hence on $T_\xi$.
+Approximating each $T_\xi$ by its restriction to the orthogonal
+complement of this tail gives
+$s_{2L(L+1)+1}(T_\xi)\le C_a'(L+1)^{-1/2}$. Thus every $T_\xi$ is in
+$\Schat_{4,\infty}$. Formula~\eqref{eq:blocks} and Proposition~\ref{prop:ambient} give the claimed
+upper bound for the quotient commutators.
+
+\subsection{Sharp negative counting at a cusp on the sphere}\label{sec:negative}
+Fix $\kappa\ge1$ and write $R_{\kappa+2}=\C[z_1,\ldots,z_\kappa,w,u]$. In this ring set
+\[
+ J=(w^2,u),\qquad K=(w,z_2,\ldots,z_\kappa,(z_1-1)^2-u^3),\qquad I=J\cap K .
+\]
+The support is the union of a $\kappa$-plane and a curve with a cusp at $e_1$.
+The curve enters the ball. On its real branch $(z_1,u)=(1+v^3,v^2)$ the difference
+$|z_1|^2+|u|^2-1=2v^3+v^4+v^6$ is negative for small negative $v$.
+Evaluation at each such point gives a kernel vector in the quotient. We use the plane
+to identify negative directions. Since $I\subset J$, we have $Q_J\subset Q_I$.
+For a multiindex $|\gamma|=n-1$ let $e_{\gamma,0}$ and $e_{\gamma,w}$ denote the
+normalized monomials $z^\gamma$ and $z^\gamma w$. Both lie in $Q_J$. In $Q_I$ their
+$w$-shift weights give
+\[
+ S_w^* e_{\gamma,w}=n^{-1/2}e_{\gamma,0},\qquad
+ S_w e_{\gamma,0}=n^{-1/2}e_{\gamma,w},\qquad S_w e_{\gamma,w}=0 .
+\]
+The last equality uses $w^2\in I$. Consequently $[S_w^*,S_w]e_{\gamma,w}
+=-n^{-1}e_{\gamma,w}$. We put these vectors in the $w$th coordinate of $Q_I^{\,\kappa+2}$.
+On their span for $n\le m=\lfloor1/s\rfloor$, the quadratic form of the full matrix
+is at most $-s$ times the squared norm. The min--max principle and the count of
+degree-$(n-1)$ monomials in $\kappa$ variables give
+\[
+ N_-(s;\mathcal C)\ge\sum_{n=1}^{m}\binom{n+\kappa-2}{\kappa-1}
+ =\binom{m+\kappa-1}{\kappa}\asymp_\kappa s^{-\kappa}\qquad(s\downarrow0).
+\]
+Equation \eqref{eq:maincomm} gives the reverse bound since the support has dimension $\kappa$.
+The integral of $s^{\kappa-1}N_-(s;\mathcal C)$ diverges at zero, hence
+$\mathcal C_-\notin\Schat_\kappa$. This proves the second assertion of Remark~\ref{rem:sharpness}.
+
+\subsection{Curves, powers, and coefficient windows}
+For a reduced affine curve $V$ we apply \eqref{eq:maincomm} to $I(V)$ with $\kappa=1$. The
+commutators are weak trace class for every fixed radius. The same holds for any ideal with the same
+one-dimensional support, including powers of $I(V)$. The Hilbert submodule used here is the norm
+closure of the given polynomial ideal. The estimates require no comparison with an independently
+defined space of functions vanishing on the intersection with the ball.
+
+\subsubsection*{Dependence on the order of vanishing}
+We can compute exactly how the constant depends on the vanishing order for a power of one coordinate. Let $d\ge2$, $b\ge1$,
+$I_b=(z_1^b)$, take $\mathcal H_d(\sigma)$ with $\sigma\ge1$, and
+let $Q^{(b)}=\overline{I_b}^{\,\perp}$. Write $Q^{(b)}_{\ge L}$ for
+its tail of total degree at least $L$. For every integer $L\ge0$ with $L\ge b-1$, one has
+\begin{equation}\label{eq:power-test}
+ \big\|P_{\overline{I_b}}Z_1|_{Q^{(b)}_{\ge L}}\big\|^2
+ =\frac{b}{L+\sigma}.
+\end{equation}
+Indeed its monomial basis has $\alpha_1\le b-1$, and the only vectors
+mapped into the ideal by $Z_1$ have $\alpha_1=b-1$. Their squared shift
+weights in degree $l$ are $b/(l+\sigma)$ by the monomial formula in Section~\ref{sec:operator}.
+Different inputs have orthogonal images. Degree $L$ contains such an
+input, for instance $z_1^{b-1}z_2^{L-b+1}$. All other coordinate
+off-diagonal operators vanish. This proves \eqref{eq:power-test}. For a real threshold
+$L\ge b-1$ the tail starts in degree $\lceil L\rceil$, so the squared operator norm in
+\eqref{eq:power-test} is $b/(\lceil L\rceil+\sigma)$.
+The rate for a fixed $b$ is explicit. Taking $b=L+1$ makes the squared
+norm tend to one. Thus even for powers of a single linear generator
+there is no tail bound tending to zero uniformly over the vanishing
+order. This distinction matters when relating a principal-ideal
+commutator estimate such as \cite{dw} to estimates for a family of powers.
+
+\subsubsection*{A cubic discriminant on the sphere}
+In coordinates $(x,y,u,v)$ on $\C^4$ put
+\[
+ \xi=\tfrac35,\quad\eta=\tfrac45,\quad
+ p=v-\eta,\quad q=x-\xi,\quad h=xp^2,\quad b=v^4p,\quad c=v^6q.
+\]
+Consider the three-generator ideal
+\[
+ I_{\rm cusp}=(y^2-hu,\ yu+hby+h^2c,\ u^2+hbu+hcy).
+\]
+We identify the scheme to specify the cusp occurring in this example.
+Over $A=\C[x,v]$ the algebra $B=A[t]/(t^3+pt+q)$ is free with basis
+$1,t,t^2$, by division by the monic cubic. Eliminating $x$ identifies
+$B$ with $\C[t,v]$. Write $w=v^2t$. Then $w^3+bw+c=0$, and setting
+$y=hw$, $u=hw^2$ makes all three displayed generators vanish in $B$.
+Conversely each defining relation reduces a product of two of $y,u$ to
+one of lower total degree in those two variables. Thus every class has a
+representative $a_0+a_1y+a_2u$ with coefficients in $A$. The images
+$1,hv^2t,hv^4t^2$ are linearly independent over $A$, since $hv^2,hv^4$
+are nonzero and $B$ is free in its displayed basis. It follows that the
+ideal is the prime kernel of this map and its coordinate algebra is finite
+free of rank three over $A$.
+
+Write $A'=A[y,u]/I_{\rm cusp}\subset B$ for this surface algebra. The inclusion is birational,
+since $t=y/(hv^2)$ in its fraction field. Moreover $B=A'[t]$ is integral over $A'$ and
+$B\simeq\C[t,v]$ is integrally closed. Thus $B$ is the normalization of $A'$.
+In the basis $1,t,t^2$ of $B$, the Gram matrix of the trace pairing and its determinant are
+\[
+ G_B=\begin{pmatrix}3&0&-2p\\0&-2p&-3q\\-2p&-3q&2p^2\end{pmatrix},
+ \qquad \Delta=\det G_B=-4p^3-27q^2 .
+\]
+Indeed the relation $t^3=-pt-q$ gives the entries from the traces of $1,t,t^2$,
+which are $3,0,-2p$. Over $\operatorname{Frac}(A)$ the two algebras agree, so their
+multiplication traces agree. In the basis $1,y,u$ of $A'$ the pairing therefore has
+matrix $D^{\mathsf T}G_BD$, where $D=\operatorname{diag}(1,hv^2,hv^4)$.
+Both sides have entries in $A$, so this identity holds also on $hv=0$. In these bases
+\[
+ \operatorname{disc}(B/A)=\Delta,\qquad
+ \operatorname{disc}(A'/A)=(h^2v^6)^2\Delta=h^4v^{12}\Delta .
+\]
+The discriminant of the normalizing cubic cover has a cusp at
+$(x,v)=(\xi,\eta)$. The discriminant of the displayed finite surface map also contains
+$V(hv)$. For $\mathfrak n=(x-\xi,v-\eta)\subset A$ the two fibers are
+\[
+ B/\mathfrak n B=\C[t]/(t^3),\qquad
+ A'/\mathfrak n A'=\C[y,u]/(y^2,yu,u^2).
+\]
+Indeed $p=q=h=0$ there. Both fibers have length three. The maximal ideals modulo their
+squares have dimensions one and two, respectively, which gives their Zariski tangent dimensions.
+The point $(\xi,0,0,\eta)$ above the cusp lies on the unit sphere.
+
+\subsubsection*{Powers and specialization}
+For each fixed $j\ge1$, $\sqrt{I_{\rm cusp}^j}=I_{\rm cusp}$, so the support has dimension two
+and \eqref{eq:maincomm} gives weak $\Schat_{2,\infty}$ for the quotient commutators.
+In Section~\ref{sec:schemes} one takes the projective closure defined by homogenizing
+the ideal $I_{\rm cusp}^j$ itself and takes limits of its transforms in the Hilbert scheme
+for its Hilbert polynomial. The exponent follows from the support dimension. The limiting
+scheme and the constants in the proof may depend on $j$.
+
+The distinction between a flat limit of powers and a power of a flat limit already occurs
+for three points in the plane. In $\C[\tau,X,Y]$ put
+\[
+ \mathcal I=(X(X-\tau),XY,Y(Y-\tau)),\qquad \mathfrak m=(X,Y)\subset\C[X,Y].
+\]
+The quotient is free over $\C[\tau]$ on $1,X,Y$. The relations give spanning, and evaluation
+at $(0,0),(\tau,0),(0,\tau)$ gives independence over $\C(\tau)$. For $\tau\ne0$ the fiber
+$I_\tau$ defines these three distinct points. Their maximal ideals are pairwise comaximal,
+so $I_\tau^2$ is the intersection of their squares and has colength $3\cdot3=9$.
+The fiber $I_0=\mathfrak m^2$ has square $\mathfrak m^4$, of colength $1+2+3+4=10$.
+
+We compute the flat limit of the squares. Over the discrete valuation ring
+$\C[\tau]_{(\tau)}$ let $\mathcal J=(\mathcal I^2:\tau^\infty)$. Its quotient is finite
+over this ring because $\mathcal I^2$ contains the monic polynomials $[X(X-\tau)]^2$
+and $[Y(Y-\tau)]^2$ in the respective variables. Saturation removes $\tau$-torsion,
+so the quotient is free of generic rank nine. Its special fiber is the required flat limit.
+The special ideal $J_0$ contains $\mathfrak m^4$ by specializing products of generators.
+It also contains $XY(X+Y)$, since
+\[
+ X(X-\tau)Y(Y-\tau)-(XY)^2=-\tau XY(X+Y-\tau).
+\]
+The class of this cubic generates a one-dimensional ideal modulo $\mathfrak m^4$.
+Comparing colengths gives $J_0=\mathfrak m^4+(XY(X+Y))$. The Schatten argument uses
+the Hilbert-scheme limit of the chosen power, as in this construction.
+
+\subsubsection*{Coefficient windows for the cubic}
+We use the three normal coefficients of the cubic algebra to test the coordinate corner on finite-dimensional spaces. For a polynomial $P$ write its unique
+normal form modulo $I_{\rm cusp}$ as
+$f_0(x,v)+y f_1(x,v)+u f_2(x,v)$. For $N,k\ge0$ and $r=0,1,2$, let
+$e_{N,k,r}$ be the vector representing the functional
+$P\mapsto [x^Nv^k]f_r$ in the ambient Hilbert space. We verify that the
+functional is bounded for both Drury--Arveson and weighted Bergman norms.
+
+Consider a monomial $x^i y^j u^e v^l$, put $s=j+e$ and $m=j+2e$, and
+reduce $t^m=\sum_{r=0}^2 P_{m,r}(x,v)t^r$ in the cubic algebra above.
+All $P_{m,r}$ are polynomials. For $m<r$ the coefficient is zero, since
+reduction by a monic cubic cannot produce a higher degree in $t$.
+If $s\ge1$, the coefficient of the $r$th basis element in the normal
+form is
+\[
+ x^i v^l h^{s-\epsilon_r}v^{2(m-r)}P_{m,r}(x,v),
+ \qquad \epsilon_0=0,\quad \epsilon_1=\epsilon_2=1 ,
+\]
+whenever $P_{m,r}\ne0$. This follows by substituting the images of
+$y,u$ and dividing by the coefficient of $t^r$ in the image of the
+corresponding basis element. Since $h=x(v-\eta)^2$, a contribution to
+$[x^Nv^k]$ requires $i+s-\epsilon_r\le N$ and $l\le k$. Thus only
+finitely many input monomials contribute to each fixed functional.
+The case $s=0$ is the single base sector, where the assertion is
+immediate. Orthogonality of the ambient monomials now gives boundedness.
+All the representing vectors lie in $Q=(\overline{I_{\rm cusp}})^\perp$.
+They are linearly independent on any finite set of indices, since the
+corresponding normal-basis monomials distinguish the functionals.
+
+\begin{cor}\label{cor:windows}
+Let $A_m$ be finite subsets of $\Z_{\ge0}^2\times\{0,1,2\}$ which eventually
+avoid each fixed finite subset. Let $W_m$ be the span of $e_{N,k,r}$ for
+$(N,k,r)\in A_m$. On the scalar Drury--Arveson and weighted Bergman spaces,
+\[
+ \max_{j=x,y,u,v}\|P_E Z_j|_{W_m}\|\longrightarrow0 .
+\]
+In particular the conclusion holds on every square window
+$|N-9m|\le R_m$, $|k-16m|\le R_m$ with nonnegative indices and
+$16m-R_m\to+\infty$. This includes $R_m=m$.
+\end{cor}
+\begin{proof}
+The three normal coefficients of each fixed ambient polynomial have finite
+support. Hence the polynomial is orthogonal to all of $W_m$ for large $m$.
+For any bounded sequence $w_m\in W_m$, polynomial density shows
+$w_m\rightharpoonup0$. Each $P_E Z_j|_Q$ is compact by \eqref{eq:maincorner} and
+therefore sends this sequence to a norm-null sequence. If a restriction
+norm stayed bounded below, unit vectors in a subsequence of its windows
+would contradict that conclusion. There are only four coordinates.
+\end{proof}
+
+\subsubsection*{A coupled cubic}
+Let $\nu\ge2$, $\lambda_0\in\C$, and consider the ideal and all its powers
+generated from
+\[
+ f=y\big(y-x^\nu(1+x)\big),\qquad
+ g_{\lambda_0}=uv(u-v)+\lambda_0 x u^2 .
+\]
+The coordinate ring for $(f,g_{\lambda_0})$ is a free module of rank two
+over $\C[x,u,v]/(g_{\lambda_0})$. Indeed $g_{\lambda_0}$ is independent
+of $y$, and $f$ is monic of degree two in $y$. The base is a nonempty
+hypersurface of dimension two since $g_{\lambda_0}$ is a nonzero
+nonconstant polynomial for every parameter, including zero. Hence the
+support of the pair and of each positive power has dimension two.
+The term $\lambda_0 x u^2$ couples the two variable groups appearing in
+$f$ and $uv(u-v)$. Equation \eqref{eq:maincomm} puts the quotient commutators in $\Schat_{2,\infty}$
+for every parameter and every positive power, in each space of the Main Theorem. We apply the local division estimates separately to each power, with constants depending on the ideal and the power.
+
+\subsubsection*{A prime three-generator parametrization}
+Consider the surface parametrized by
+\[
+ a(v)=v^2(1-v),\qquad
+ (x,y,u,v)=(s^3,s^4a(v),s^5a(v)^2,v).
+\]
+Its prime ideal is
+\[
+ (y^2-xu,\ yu-x^3a(v)^3,\ u^2-x^2y a(v)^3).
+\]
+Indeed the three equations vanish in $\C[s,v]$ and reduce every product
+in $y,u$ to the span of $1,y,u$ over $\C[x,v]$. Their images are
+independent because the exponents of $s$ belong to different residue
+classes modulo three. This proves the kernel assertion. All generators
+vanish at least to order two at the origin. Their quadratic initial terms
+$y^2-xu,yu,u^2$ are linearly independent, so their classes are independent
+modulo the maximal ideal at the origin times the displayed ideal. Any
+generating family has at least three members. The support has dimension two, since the quotient is free
+of rank three over $\C[x,v]$. Thus \eqref{eq:maincomm} applies with $\kappa=2$ also for each positive
+power.
+
+\subsection{Transverse jets at a singular point}
+The translated double point already shows where conjugation and multiplicity enter
+\eqref{eq:pure}. Take the one-variable ideal $L=((y-c)^2)$ and frequency $\tau>0$.
+Multiplying the adjoint equation by $\tau^2$ gives
+$(\partial_y-\tau\bar c)^2g=0$, so $g(y)=e^{\tau\bar c y}(a+b(y-c))$.
+Membership in $L\OO$ gives $g(c)=g'(c)=0$. The first equation forces $a=0$ and
+the second forces $b=0$. Passing to the radical would discard the derivative condition.
+
+Consider the nonradical ideal
+\[
+ I=(u^2,uv,v^2-(x+t-1)u)\ \subset\C[x,u,v,t].
+\]
+Use the radial centers $(0,0,0,r)$ tending to $(0,0,0,1)$, with $\delta=1-r^2$. In the explicit wide
+coordinates $(x,u,v,t)=(\sqrt\delta X,\sqrt\delta U,\sqrt\delta V,r+\delta^{3/4}B)$ the
+ideal is generated by
+\[
+ U^2,\quad UV,\quad V^2-(X+c_\delta+\delta^{1/4}B)U,
+ \qquad c_\delta=(r-1)/\sqrt\delta=-\sqrt\delta/(1+r).
+\]
+The quotient is free over $\C[X,B]$ on $1,U,V$. Indeed the relations reduce every
+polynomial to that span. Conversely these multiplication rules define an associative
+algebra on this free module because every product of three elements among $U,V$ is zero.
+The same description works over the coefficient ring with $c_\delta$ and $\delta^{1/4}$
+replaced by independent parameters, so specialization gives the full flat affine limit. It
+is the cylinder on $J=(U^2,UV,V^2-XU)$. Its multiplicity-three structure persists at $X=0$,
+where the multiplication by $V$ changes rank.
+
+The final positive-frequency Fock calculation for this limit can also be checked directly.
+The dilation in \eqref{eq:pure} preserves the homogeneous ideal $J$, and we may take
+frequency one. Its first two dual equations give $g=A(X,V)+U b(X)$. The third gives
+$\del_V^2 A=b'(X)$. Thus
+\[
+ g=A_0(X)+V A_1(X)+\tfrac12 V^2 b'(X)+U b(X).
+\]
+Ideal membership forces $A_0=A_1=0$ and $2b+X b'=0$, by reduction in the free basis. For
+entire coefficients this reduction is also valid analytically because the truncated Taylor
+expansion in $U,V$ gives the same normal form, since all terms of order three vanish in the
+quotient. The equation for $b$ kills each Taylor coefficient at $X=0$, so $g=0$. This
+computation verifies the differential and ideal conditions separately at a change of normal
+multiplication.
+
+\begin{example}[A coupled vector module at a singular radius]\label{ex:veccusp}
+In $R=\C[z_1,z_2,z_3,z_4]$ put $a=(z_1-1)^2-z_2^3$ and consider
+\[
+ M=z_4R^2+R(a,0)+R(z_3,a).
+\]
+Then $A=(z_4,a^2)$. Modulo $z_4$ the products $a^2 e_i$ lie in
+$M$, using $a(z_3,a)-z_3(a,0)=(0,a^2)$. Conversely if
+$\phi e_2=s(a,0)+h(z_3,a)$, then $\phi=ah$ and $as+z_3h=0$.
+Coprimality of $a,z_3$ gives $a\mid h$. This proves the assertion.
+The class of $a e_2=-z_3 e_1$ is nonzero since $a$ does not divide
+$z_3$. It also survives Hilbert closure. Take $v<0$ small and choose
+$c\ne0$ sufficiently small that $\xi=(1+v^3,v^2,c,0)$ is in the
+unit ball. The bounded functional
+\[
+ (f_1,f_2)\longmapsto f_1(\xi)
+       -\frac{c}{2v^3}\,\partial_1 f_2(\xi)
+\]
+annihilates the polynomial multiples of the displayed generators and
+takes the value $-c$ on $a e_2$. Here $\partial_1 a(\xi)=2v^3$.
+Using $\sqrt A$ in \eqref{eq:annthick} would therefore kill a nonzero
+Hilbert quotient class. The support is the surface $V(a,z_4)$.
+Its singular stratum is critical for squared radius at $(1,0,0,0)$,
+and the points just chosen approach it from inside the ball.
+The Main Theorem gives $T_j\in\Schat_{4,\infty}$ and $[S_i^*,S_j]\in\Schat_{2,\infty}$ at this radius.
+\end{example}
+
+\subsubsection*{Finite coefficient multiplicity}
+For $M=0$ on $H_d^2\otimes\ell^2$, the $z_1$-selfcommutator restricts to the identity on the
+infinite-dimensional constant sector. Thus the finite-multiplicity assumption cannot be removed without
+further hypotheses.
+
+\section{The dimension inside the ball for scalar Bergman quotients}\label{sec:bergman}
+Let $B_R=\{z\in\C^d:|z|<R\}$. For $\beta>-1$ we write $A^2_\beta(B_R)$ for the
+weighted Bergman space with probability measure proportional to
+$(1-|z|^2/R^2)^\beta\,dV$. We denote the norm by $\|\cdot\|_{\beta,R}$ and the
+closure of an ideal $I\subset R_d$ by $[I]_{\beta,R}$. A primary component can contribute to the dimension of
+$V(I)$ even when it misses $B_R$. We first determine what happens to its ideal at
+the boundary. For the unweighted ball in $\C^2$ the density assertion below is
+Gelca's topological Nullstellensatz \cite[Theorem~2.4]{gelca}.
+Dilation $z=Rw$ carries the normalized measure to that on $B=B_1$ and replaces
+each generator $p$ by $p(R\,\cdot)$. On the unit ball we abbreviate
+$[I]_{\beta,1}$ to $[I]_\beta$ and write $\|\cdot\|_\beta$ for the norm.
+
+\begin{lem}[Removal of components outside the open ball]\label{lem:bergmanremoval}
+If $K\subset R_d$ is an ideal and $V(K)\cap B_R=\varnothing$, then
+$[K]_{\beta,R}=A^2_\beta(B_R)$ for every $\beta>-1$.
+\end{lem}
+\begin{proof}
+It suffices to approximate $1$ by elements of $K$. Multiplication by a polynomial
+is bounded on $A^2_\beta(B)$, and the polynomials are dense there by the orthogonal
+homogeneous expansion. The unit ideal already contains $1$.
+
+In one variable write $K=(p)$ with $p$ a nonzero polynomial. Every root $a$ has
+$|a|\ge1$. For $0<r<1$ and $|z|\le1$,
+\[
+ |a-z|\le |a-rz|+(1-r)|z|\le2|a-rz|.
+\]
+Thus $p(z)/p(rz)$ is bounded by $2^{\deg p}$ and tends to $1$ pointwise in the
+disk. The reciprocal $1/p(rz)$ is holomorphic on a neighborhood of the closed
+disk, so its Taylor polynomials converge uniformly there. Each quotient belongs
+to $[K]_\beta$, and dominated convergence in the finite weighted measure proves
+the claim. This is the radial argument in Gelca's proof for principal ideals
+\cite[Proposition~2.2]{gelca}.
+
+Suppose now that $d\ge2$. Choose generators $p_1,\ldots,p_m$ for $K$ and put
+$|P|=(\sum_{j=1}^m|p_j|^2)^{1/2}$. The possible boundary zeros form the compact
+set $E=V(K)\cap\partial B$. When $E$ is nonempty we shall construct bounded
+holomorphic functions $F_t$ which tend to $1$ in $B$ and vanish sufficiently
+rapidly on approach to $E$ for $L^2$ division.
+
+Choose a finite stratification of $V(K)$ by smooth, locally closed complex
+algebraic strata. Let $e\in E$ belong to a stratum $Y$. The restriction of
+$|z|^2$ to $Y$ has a minimum at $e$ since $V(K)$ misses $B$. Differentiating in
+the directions $v$ and $iv$, for $v\in T_eY$, gives $\langle v,e\rangle=0$.
+A real semialgebraic stratification of $E$ refining the intersections with the
+strata $Y$ is therefore horizontal in the sense of Appendix~\ref{sec:contactproof}.
+
+Fix $1/2<\rho<1$ and the chart tolerance required in Appendix~\ref{sec:annkernel}.
+In Proposition~\ref{prop:horizontalcover} take the constant family $E$, with zero
+auxiliary coordinates and $H=\eta^2$. For every sufficiently small $\eta>0$ we
+obtain a union $L_\eta$ of horizontal spheres within $d_K$-distance $C_0\eta$ of
+each point of $E$. The number of spheres is bounded independently of $\eta$.
+Define
+\[
+ h_\eta(z)=\min_{\zeta\in L_\eta}|1-\langle z,\zeta\rangle|.
+\]
+The combined holomorphic function $s_\eta$ of Appendix~\ref{sec:annkernel}
+satisfies $c h_\eta^\rho\le|s_\eta|\le C h_\eta^\rho$ and
+$|\arg s_\eta|\le\theta<\pi/2$, with $c,C,\theta$ independent of $\eta$.
+To compare $h_\eta$ with Euclidean distance, choose a nearest point $e\in E$ to
+$z$ and then $\zeta\in L_\eta$ with $|1-\langle e,\zeta\rangle|\le C_0^2\eta^2$.
+Cauchy--Schwarz and the triangle inequality give
+\[
+ 1-|z|\le h_\eta(z)\le |z-e|+C_0^2\eta^2 .
+\]
+Since $h_\eta\le2$, Montel's theorem gives a subsequence, as $\eta\downarrow0$,
+with a locally uniform limit $s$ in $B$. The bounds pass to the limit and give
+\[
+ c(1-|z|)^\rho\le |s(z)|\le C\,\operatorname{dist}(z,E)^\rho,\qquad
+ |\arg s(z)|\le\theta .
+\]
+In particular $s$ has no zeros in $B$. For $t>0$ set $F_t=\exp(-t/s)$. Since
+$\Re(1/s)\ge(\cos\theta)/|s|$, we have
+\begin{equation}\label{eq:bergmancutoff}
+ |F_t(z)|\le\exp\!\big(-c_1t\,\operatorname{dist}(z,E)^{-\rho}\big)\le1,
+ \qquad \lim_{t\downarrow0}F_t(z)=1\quad(z\in B).
+\end{equation}
+
+For nonempty $E$ the functions $|P|$ and $\operatorname{dist}(\cdot,E)$ are
+continuous semialgebraic functions on $\overline B$ with the same zero set.
+The semialgebraic \L{}ojasiewicz inequality \cite[\S2.6]{bcr} gives
+$|P(z)|\ge c_2\operatorname{dist}(z,E)^N$ there for some $N>0$. Fix $t>0$
+and take $F=F_t$. If $E$ is empty we instead take $F=1$, since $|P|$ has a
+positive minimum on $\overline B$. With $q=\min(d,m-1)$ both choices give
+\[
+ \int_B |F|^2 |P|^{-2(q+2)}\,dV<\infty .
+\]
+Indeed \eqref{eq:bergmancutoff} dominates every inverse power of the distance to
+$E$. We apply Skoda's division theorem \cite{skoda} on the pseudoconvex ball,
+in the normalization of \cite[Theorem~10.5]{demskoda} with plurisubharmonic
+weight zero and parameter $\alpha=1$. We obtain holomorphic $a_1,\ldots,a_m$
+with
+\[
+ F=\sum_{j=1}^m p_j a_j,\qquad
+ \int_B \sum_{j=1}^m |a_j|^2 |P|^{-2(q+1)}\,dV<\infty .
+\]
+Since $|P|$ is bounded above, each $a_j$ belongs to $A^2_0(B)$. Approximating
+the coefficients by polynomials in that norm gives $F\in[K]_0$. For $\beta\ge0$
+the same approximations converge in $\|\cdot\|_\beta$, because the weight is
+bounded.
+
+It remains to pass from unweighted coefficients to $-1<\beta<0$. If $u_n$ is
+homogeneous of degree $n$, the radial beta integral for our normalized measures gives
+\[
+ \|u_n\|_\beta^2=
+ \frac{\Gamma(d+\beta+1)\Gamma(n+d+1)}
+      {\Gamma(d+1)\Gamma(n+d+\beta+1)}\,\|u_n\|_0^2
+ \asymp_{d,\beta}(1+n)^{-\beta}\|u_n\|_0^2 .
+\]
+For $1/2<r<1$ we have $r^{2n}\le \exp[-2n(1-r)]$, hence
+$\sup_{n\ge0}r^{2n}(1+n)^{-\beta}\le C_\beta(1-r)^\beta$.
+Expanding $a_j$ by degree yields
+$\|a_j(r\,\cdot)\|_\beta\le C(1-r)^{\beta/2}\|a_j\|_0$.
+Each $a_j(r\,\cdot)$ is holomorphic on the ball of radius $1/r$, so its
+homogeneous Taylor sums converge uniformly on $\overline B$. It follows that
+$G_r=\sum_j p_j\,a_j(r\,\cdot)$ belongs to $[K]_\beta$. The polynomials satisfy
+$\sup_{\overline B}|p_j(rz)-p_j(z)|\le C_j(1-r)$. Subtracting $G_r$ from
+the division identity at $rz$ gives
+\[
+ \|F(r\,\cdot)-G_r\|_\beta
+ \le C(1-r)^{1+\beta/2}\sum_{j=1}^m\|a_j\|_0 \longrightarrow0 .
+\]
+The bounded function $F(r\,\cdot)$ converges to $F$ in $A^2_\beta(B)$ by
+dominated convergence. Thus $F\in[K]_\beta$ for all $\beta>-1$. For $E\ne
+\varnothing$ a second application of dominated convergence, now to $F_t$ as
+$t\downarrow0$, gives $1\in[K]_\beta$. For $E=\varnothing$ we already took $F=1$.
+\end{proof}
+
+\begin{cor}[The Bergman exponent in the open ball]\label{cor:bergmaninside}
+Let $I\subset R_d$ be a scalar polynomial ideal, fix $R>0$ and $\beta>-1$, and
+form the quotient $Q=A^2_\beta(B_R)\ominus[I]_{\beta,R}$. If
+$V(I)\cap B_R=\varnothing$, then $Q=0$. Otherwise put
+$\delta_R=\dim_\C(V(I)\cap B_R)$. For $\delta_R=0$ we have
+$0<\dim Q<\infty$. For $\delta_R\ge1$ we have
+\[
+  T_j\in\Schat_{2\delta_R,\infty},\qquad
+  [S_i^*,S_j],\ \mathcal C,\ \mathcal C_-\in\Schat_{\delta_R,\infty},\qquad
+  N_-(s;\mathcal C)=O_{I,R,\beta}(s^{-\delta_R})\quad(s\downarrow0).
+\]
+In particular $s_n([S_i^*,S_j])=O_{I,R,\beta}(n^{-1/\delta_R})$ and
+$[S_i^*,S_j]\in\Schat_p$ for every $p>\delta_R$. We allow all radii, including
+the first radius at which a component touches the sphere.
+\end{cor}
+\begin{proof}
+In a primary decomposition of $I$, let $J$ be the intersection of the primary
+ideals whose varieties meet $B_R$ and let $K$ be the intersection of the others.
+We take an empty intersection to be $R_d$. Then $I=J\cap K$ and $V(K)$ misses
+$B_R$. Lemma~\ref{lem:bergmanremoval} gives polynomials $k_\nu\in K$ with
+$\|k_\nu-1\|_{\beta,R}\to0$. For each $f\in J$, $fk_\nu\in I$ and
+\[
+ \|fk_\nu-f\|_{\beta,R}\le
+       \sup_{B_R}|f|\,\|k_\nu-1\|_{\beta,R}\longrightarrow0 .
+\]
+Thus $J\subset[I]_{\beta,R}$. The inclusion $I\subset J$ gives the reverse
+inclusion of closures, so $[I]_{\beta,R}=[J]_{\beta,R}$. The quotient, its
+coordinate tuple, and its off-diagonal blocks are identical for the two ideals.
+This argument keeps the retained primary ideals with their multiplicities.
+
+If $V(I)$ misses $B_R$, then $J=R_d$ and the quotient is zero. Otherwise
+$V(J)\cap B_R=V(I)\cap B_R$. Each retained primary variety is irreducible and
+meets $B_R$ in a nonempty relatively open set. This set has the full dimension of
+the variety, since the smooth locus is dense in the complex topology. Taking the
+maximum over the retained varieties gives $\dim(R_d/J)=\delta_R$. Apply
+Theorem~\ref{th:main} to $J$ with $\sigma=d+1+\beta$. Its zero-dimensional case
+gives finiteness. Evaluation at any point of $V(I)\cap B_R$ is a bounded functional
+annihilating $[I]_{\beta,R}$ and taking value one on the constant $1$, so $Q\ne0$.
+In positive dimension the same theorem gives the displayed estimates.
+\end{proof}
+
+\begin{remark}[The role of the open ball and of the Hilbert norm]\label{rem:bergmannorm}
+In $\C^3$ take $I=(z_1-2)(z_1,z_2)$. Its affine variety is the union of the
+plane $z_1=2$ and the line $z_1=z_2=0$. Only the line meets the open unit ball,
+so $\kappa=2$ and $\delta_1=1$. Here we can see the equality of the Bergman
+closures directly by expanding $(z_1-2)^{-1}$ in its uniformly convergent
+geometric series on $\overline B$.
+
+In Drury--Arveson space the boundary can itself support a nonzero quotient.
+For $d\ge4$ take $p(z)=1-\sum_{j=1}^d z_j^2$. The inequality
+$|\sum_j z_j^2|\le |z|^2$ excludes interior zeros, and $p$ vanishes on the real
+sphere $S^{d-1}$. This is an instance of the noncyclicity theorem of
+Aleman, Perfekt, Richter, Sundberg and Sunkes \cite[Theorem~4.8]{aprss}, since
+that sphere contains a copy of the three-dimensional cube. For this polynomial
+we can also see the obstruction directly. Let $\mu$ be probability surface
+measure on $S^{d-1}$. The functional $\ell_r(f)=\int f(rx)\,d\mu(x)$, $0<r<1$,
+has squared norm
+\[
+ \|\ell_r\|^2=\iint\frac{d\mu(x)d\mu(y)}{1-r^2x\cdot y}.
+\]
+For fixed $x$, the distribution of $u=x\cdot y$ has density proportional to
+$(1-u^2)^{(d-3)/2}$ on $(-1,1)$. On $u\le0$ the kernel is bounded by one, and
+on $u>0$ it is bounded by $(1-u)^{-1}$. The resulting singularity is integrable
+for $d>3$, so $\sup_r\|\ell_r\|<\infty$. Passing to the limit on polynomials
+extends $f\mapsto\int f(x)\,d\mu(x)$ to a bounded functional on $H_d^2$.
+Its value on $1$ is one, and it vanishes on every polynomial multiple of $p$.
+Consequently the Drury--Arveson quotient by $\overline{(p)}$ is nonzero.
+\end{remark}
+
+\appendix
+\section{Covering the exceptional centers and constructing the cutoff}\label{sec:contactproof}
+On the unit sphere of $\C^b$ we write $\omega_e(v)=\Im\langle v,e\rangle$ and $d_K(e,e')=|1-\langle
+e,e'\rangle|^{1/2}$. A Lipschitz parametrization is horizontal if its composition with each Lipschitz
+path is tangent almost everywhere to $\ker\omega$. We use $\eta\to0$ and $H/\eta\to0$. All parameters
+of the semialgebraic family can be varied independently. Cell decomposition and uniform finiteness
+apply to the fibers of a single such family \cite{bcr}.
+
+\subsection{A uniform cover by horizontal spheres}
+\begin{prop}[Uniform horizontal covering]\label{prop:horizontalcover}
+Let $X_\theta\subset\partial\B_b\times\R^N$ be a bounded semialgebraic family with
+semialgebraic stratifications of its fibers varying in the family. Write $\pi$ for
+projection to the sphere. Suppose the auxiliary projection of $X_\theta$ has diameter
+at most $CH$, and $|\pi^*\omega(v)|\le C\eta |v|$ for all tangent vectors to each
+smooth fiber stratum, with $C$ independent of the parameters. For every $\delta_0>0$
+there exist $J_{\delta_0},C_{\delta_0}$ such that, for $\eta$ and $H/\eta$ sufficiently
+small, $\pi X_\theta$ lies within $C_{\delta_0}\eta$ in $d_K$ of the union of at most
+$J_{\delta_0}$ unitary rotations of horizontal Lipschitz images of $S^{b-1}$.
+Before rotation each parametrization differs from the standard inclusion by at most
+$\delta_0$ in supremum norm and Lipschitz seminorm. The constants and the smallness
+thresholds are uniform over the family.
+\end{prop}
+\begin{proof}
+We work in fixed small angular patches and argue by descending dimension of the strata. In dimension $k_0>0$ split the tangent planes into
+finitely many Grassmannian caps of small radius $\theta_0$. Projection
+onto the center plane $P$ is a local diffeomorphism on the corresponding
+smooth pieces. The discrete semialgebraic fibers have uniformly bounded
+cardinality. Cell decomposition over $P$ gives finitely many graphs,
+up to pieces of smaller dimension. By \cite[Theorem~1.2 and
+Propositions~1.4, 1.15]{kp} further subdivide their base domains into
+quasi-convex cells with path-length constant $M_{k_0}$ independent of the
+parameter and of $\theta_0$. The number of cells is uniform in the parameters for
+each fixed tolerance. On an open full-dimensional base cell $U\subset P$
+write $W(v)=v+g(v)$, with $g\in P^\perp$, $\|dg\|\le2\theta_0$.
+Lift the quasi-convex paths. Two points on the graph are joined by a
+path of length at most $2M_{k_0}|v-v'|$. In particular the graph extends
+Lipschitz continuously to the closure. Integration along such a path
+gives
+\begin{equation}\label{eq:annpath}
+ |\omega_e(e'-e)|\lesssim\eta |W-W'|+|W-W'|^2 .
+\end{equation}
+Indeed the contact form's change from its initial value is at most the
+angular distance traveled. The inequality passes to the frontier.
+Differentiating there shows that every smooth frontier piece obeys the
+contact bound with a new fixed constant. Its dimension is smaller,
+and the fiberwise frontiers form definable families.
+
+Fix a large $K_0$, independent of the parameters, and put $l=K_0\eta$.
+If $U$ contains no ball of radius $l$, a segment of length $\le l$
+joins any base point to a nearest point of its complement. Except for
+its endpoint the segment lies in $U$, and its lift has length $\le2l$.
+By \eqref{eq:annpath} and $|e-f|^2=2\Re(1-\langle e,f\rangle)$,
+their endpoints are $O_{K_0}(\eta)$ apart in $d_K$. This reduces to
+the frontier. In dimension zero a uniformly bounded number of points
+suffices. Errors add through finitely many dimensions, since
+$d_K(e,g)\le d_K(e,f)+d_K(f,g)$ by expansion at $f$ and
+$|e-f|\le\sqrt2\,d_K(e,f)$.
+
+Otherwise choose a base ball of radius $l$ centered at $v_0$, and set
+$e_0=\pi W(v_0)$. Difference quotients on segments of length $l/2$
+bound the auxiliary projection of unit vectors in $P$ by
+$C(\theta_0+H/l)$. For orthonormal vectors $v_1,v_2\in P$ integrate
+$\pi^*d\omega$ over the lifted disk of radius $l/2$ in their plane.
+The ambient extension of $d\omega$ is constant. The derivative of $W$
+differs from inclusion by at most $2\theta_0$. Stokes' theorem on the
+disk and the boundary contact estimate give
+$|(\pi^*d\omega)(v_1,v_2)|\le C(\theta_0+\eta/l)$.
+Smooth graph cells may be used before subdivision. When $k_0=1$ this
+two-form condition is empty. Tangency to the sphere and the contact
+estimate at $v_0$ also give
+$|\langle\pi v,e_0\rangle|\le C(\theta_0+\eta)|v|$ on $P$.
+By compactness of the Grassmannian these inequalities place $P$ within
+any prescribed tolerance of an embedded real isotropic $k_0$-plane in
+$e_0^\perp$ with zero auxiliary part, upon taking $\theta_0,K_0^{-1}$
+small and then $H/\eta$ and $\eta$ small. Indeed a violating convergent sequence would
+give such an isotropic plane in the limit, which may be moved to the
+varying anchor by unitary maps tending to the identity. The thick
+alternative is consequently impossible for $k_0>b-1$. An orthonormal
+real basis of the isotropic plane is Hermitian orthonormal. Extend it,
+together with $e_0$, to a unitary basis. This gives a rotated standard
+real sphere through $e_0$ with tangent containing the plane.
+
+We use the following contact coordinates near the rotated real sphere. Before rotation write $q\in S^{b-1}$, $v\in T_q S^{b-1}$ small, $c=\sqrt{1-|v|^2}$,
+and $\Psi(q,v,s)=e^{is}(cq+iv)$. The map is a diffeomorphism locally
+along the real zero section, with uniform neighborhoods by compactness.
+Direct differentiation using $q\cdot dv=-v\cdot dq$ gives
+$\Psi^*\omega=ds-2c\,v\cdot dq$. In a fixed-size local base chart $X$
+put $p=2c\,v^\flat$ in its coordinate components. Thus $\omega=ds-p\,dX$.
+At the anchor the isotropic plane lies in the real $X$ directions.
+By choosing the initial angular radius and plane tolerances small, on
+the whole piece $D(X\circ\pi\circ W)$ differs from its linear reference
+map on $P$ by at most $\gamma$, and
+$\|D(p\circ\pi\circ W)\|\le\gamma$. The reference map has least
+singular value at least $1/2$, with $X$ orthonormal at the anchor.
+All derivatives used in this comparison have a common Lipschitz bound
+in the chosen charts. Integrating along quasi-convex paths with
+$M_{k_0}\gamma<1/4$ gives $|v-v'|\le4|X-X'|$ for the base parameters
+$v,v'\in U$. The projected graph is injective over its $X$-image, and
+\[
+ |p-p'|\lesssim\gamma|X-X'|,\qquad
+ |s-s'-p'\cdot(X-X')|
+ \lesssim\gamma |X-X'|^2+\eta |X-X'| .
+\]
+For the second inequality integrate $ds-p\,dX$ and the difference
+$p-p'$ along the same path. A maximal $\eta/\gamma$-separated net in
+the $X$-image is finite. On distinct nodes the last remainder is
+$O(\gamma|X-X'|^2)$. The Whitney $C^{1,1}$ extension theorem for first
+jets \cite{legruyer} gives one real function $F$ on the full base chart
+with those values and gradients and $\operatorname{Lip}dF\lesssim\gamma$.
+The anchored phase and covector are zero. The displayed estimates bound
+both at the nodes by $O(\gamma)$ for small $H/\eta$ and $\eta$ on a fixed small patch.
+Multiplying the extension by a fixed cutoff equal to one on the nodes
+and extending by zero gives $\|F\|_{C^{1,1}(S^{b-1})}\lesssim\gamma$.
+The graph $p=dF,s=F$ is horizontal along all Lipschitz paths by the
+chain rule. Its parametrization via $\Psi$ has supremum and Lipschitz
+displacement $O(\gamma)$. Choose all tolerances to reach $\delta_0$.
+For every point of the piece the closest net point is at
+$X$-distance $O(\eta/\gamma)$. At the original base coordinate the
+covector differs from $dF$ by $O_\gamma(\eta)$ and the phase from $F$
+by $O_\gamma(\eta^2)$ by the two jet inequalities. At fixed $q,s$ a
+change of covector is a horizontal path of length $O_\gamma(\eta)$.
+Its contribution to $|1-\langle e,f\rangle|$ is $O_\gamma(\eta^2)$
+by integrating horizontality relative to the initial endpoint. The
+phase contributes the same order. This supplies one horizontal sphere
+per thick piece, with a uniform number of pieces. We first prescribe the accuracy of the charts and jets. This fixes the subdivisions and $K_0$. We can then decrease $H/\eta$ and $\eta$, since the constant controlling path lengths depends only on dimension.
+\end{proof}
+
+\subsection{Holomorphic approximation of the conjugate coordinates}\label{sec:annkernel}
+For a single horizontal graph $\Phi:S^{b-1}\to\partial\B_b$ as above,
+put $h(z)=\min_t|1-\langle z,\Phi(t)\rangle|$ and
+$D(z,t)=1-\langle z,\Phi(t)\rangle$. At fixed $z$ let $t_0$ minimize
+the denominator. Before the final rotation we choose a unitary $U$ with
+$U\Phi(t_0)=t_0$, $\|U-I\|\lesssim\delta_0$. For $v_t=|t-t_0|$,
+\[
+ |U\Phi(t)-t|\lesssim\delta_0 v_t,\qquad
+ |\langle t_0,U\Phi(t)-t\rangle|\lesssim\delta_0 v_t^2.
+\]
+For the second inequality we integrate along a unit-speed great-circle arc from $t_0$
+to $t$, of length at most $C v_t$. Write $w_1,w_2$ for its images under $U\Phi$ and
+the inclusion, respectively. Both curves start at $t_0$, and
+$\langle\dot w_i,w_i\rangle=0$ almost everywhere by horizontality. In the integrand
+for the difference of the two $t_0$-components we may therefore write
+\[
+ \langle\dot w_1-\dot w_2,t_0\rangle
+ =\langle\dot w_1-\dot w_2,t_0-w_1\rangle
+    +\langle\dot w_2,w_2-w_1\rangle .
+\]
+At arclength $a$ the right side is $O(\delta_0 a)$ by the Lipschitz closeness of
+the two maps. Integration gives the factor $v_t^2$. Since $|z-\Phi(t_0)|\le\sqrt{2h}$,
+we conclude that
+
+\[
+ |D(z,t)-(1-\langle Uz,t\rangle)|\lesssim\delta_0(h+v_t^2),
+ \qquad |D(z,t)|\asymp h+v_t^2.
+\]
+For the lower bound combine minimality with
+$2\Re D\ge |z-\Phi(t)|^2$ and the lower Lipschitz bound. For the upper
+bound use horizontality and the mixed term $O(\sqrt h\,v_t)$.
+For radial parameter $0\le r\le1$ the denominators at $rz$ have size
+comparable to $1-r+h+v_t^2$, by positive real part and
+$D(rz,t)=1-r+rD(z,t)$. The comparison also holds for the reference
+denominator when $\delta_0$ is small.
+
+Put $\mu=(b+1)/2>1$ and use probability measure on the real sphere.
+Define
+\[
+ H_1(z)=(\mu-1)\int_0^1(1-v)^{\mu-2}
+       \int_{S^{b-1}}D(\sqrt v z,t)^{-b}\,dt\,dv .
+\]
+In the numerator $H_{1,j}$ insert $\overline{\Phi_j(t)}$. The reference
+integral with $Z=Uz$ is $(1-Z\cdot Z)^{-1}$, with a bilinear dot.
+Indeed the even moments of a real unit-sphere coordinate are
+$(1/2)_l/(b/2)_l$. Expanding and polarizing gives the inner integral
+$(1-v Z\cdot Z)^{-\mu}$, and the beta integral cancels its coefficient
+$(\mu)_l/l!$. The expansions converge on compact subsets of the ball.
+Writing $Z=X+iY$, the minimum $h_1$ of
+$|1-\langle Z,t\rangle|$ is comparable to $|1-Z\cdot Z|$.
+For the upper bound on $|1-Z\cdot Z|$, expand at the minimizing $t$
+and use $|Z-t|^2\le2h_1$. For the other bound use $t=X/|X|$ if
+$|X|\ge1/2$, observing that $1-|X|\le\Re(1-Z\cdot Z)$ and
+$|Y\cdot t|\le|\Im (1-Z\cdot Z)|$. If $|X|<1/2$ the real part is
+bounded away from zero. The comparison of denominators gives $h_1\asymp h$.
+
+Integrating the absolute kernels gives $O(h^{-1})$, uniformly. In
+detail, integration in $t$ near $t_0$ uses a density bounded by a
+constant times $v_t^{b-2}\,dv_t$ on a fixed small cap, and the remaining
+cap complement is bounded. Integration in $v$ then uses
+\[
+ \int_0^1 s^{\mu-2}(s+h)^{-\mu}\,ds\lesssim h^{-1}.
+\]
+More generally, an extra factor $v_t^j$ from a centered numerator and $l$ differentiations of the
+denominator give $O(h^{-1+j/2-l})$ for $j=0,1$ and $l\ge0$. On the small angular cap the relevant
+integral is bounded by
+\[
+ C\int_0^1 s^{(b-3)/2}\int_0^{c}
+        \frac{u^{b-2+j}}{(s+h+u^2)^{b+l}}\,du\,ds .
+\]
+Scaling $u$ by $\sqrt{s+h}$ gives $C(s+h)^{-(b+1)/2+j/2-l}$ for the inner integral. Scaling $s$ by $h$
+proves the claimed bound, since $b\ge2$ and $j\le1$. Away from the cap the integral is bounded. We may thus integrate the relative $O(\delta_0)$ error in the denominator comparison.
+Thus $H_1(z)=(1+O(\delta_0))/(1-Z\cdot Z)$ pointwise, even though $U$
+in the comparison can vary with $z$. In particular $|H_1|\asymp h^{-1}$
+and $|\arg H_1|\le\pi/2+C\delta_0$. Fix $1/2<\rho<1$ and take
+$\delta_0$ small enough that $\rho(\pi/2+C\delta_0)<\pi/2$.
+The principal power $s_1=H_1^{-\rho}$ belongs to a fixed closed sector
+of the right half-plane. For $A_{1,j}=H_{1,j}/H_1$ the same integration
+gives, for all $l\ge1$,
+\begin{equation}\label{eq:annsymbol}
+ |s_1|\asymp h^\rho,\quad |\partial^l s_1|\lesssim_l h^{\rho-l},
+ \quad |A_{1,j}-\bar z_j|\lesssim\sqrt h,\quad
+ |\partial^l A_{1,j}|\lesssim_l h^{1/2-l}.
+\end{equation}
+Each derivative costs one extra denominator. Subtract the fixed value
+$\overline{\Phi_j(t_0)}H_1$ in the numerator at the point of estimation.
+The remaining numerator supplies a factor $O(v_t)$, gaining $h^{1/2}$
+in the integral. For $e\perp z$, $|e|=1$, $|z|\ge1/2$, differentiation of the kernel in
+direction $e$ introduces one extra denominator and a factor bounded by
+$|\langle e,\Phi(t)\rangle|\lesssim\sqrt h+v_t$. Thus $|\partial_e H_1|\lesssim h^{-3/2}$
+by the cases $j=0,1$ with $l=1$. For the derivative of the centered numerator the
+factor is $O(\sqrt h\,v_t+v_t^2)$. The first term costs $O(\sqrt h\,h^{-3/2})=O(h^{-1})$.
+For the second take $j=2,l=1$ in the angular integral above. The substitution
+$u=\sqrt{s+h}\,w$ leaves a bounded $w$-integral and gives a factor $(s+h)^{-(b+1)/2}$.
+The remaining radial integral satisfies
+\[
+ \int_0^1 \frac{s^{(b-3)/2}}{(s+h)^{(b+1)/2}}\,ds
+ =\frac{1}{h}\int_0^{1/h}\frac{\tau^{(b-3)/2}}{(1+\tau)^{(b+1)/2}}\,d\tau
+ =\frac{2(1+h)^{-(b-1)/2}}{(b-1)h}.
+\]
+The last equality follows by differentiating $(\tau/(1+\tau))^{(b-1)/2}$.
+For $b=2$ the integrand in $\tau$ is $O(\tau^{-1/2})$ at zero, and for every $b\ge2$
+it is $O(\tau^{-2})$ at infinity. This gives $O(h^{-1})$ for the full centered
+numerator derivative. The quotient rule gives
+$|\partial_e A_{1,j}|\lesssim1$ and
+$|\partial_e s_1|\lesssim h^{\rho-1/2}$.
+
+Rotate back, transforming the approximated vector by the conjugate
+unitary, and apply this construction to all graphs. Index them by $i$.
+For $h=\min_i h_i$, form
+\[
+ s=\Big(\sum_i s_i^{-1}\Big)^{-1},\qquad A_j=s\sum_i A_{i,j}/s_i .
+\]
+The common sector implies $|s|\asymp h^\rho$ and
+$|s/s_i|\lesssim(h/h_i)^\rho$. In estimating derivatives at $z$ subtract
+$\bar z_j$ as a \emph{fixed constant} in all the numerators.
+The product rule and $h\le h_i$ give \eqref{eq:annsymbol} for the
+combined functions. More explicitly ordinary $l$th derivatives of
+$s_i^{-1}$ cost $O(h_i^{-\rho-l})$, and those of the centered
+$A_{i,j}/s_i$ cost $O(h_i^{1/2-\rho-l})$. For horizontal first
+derivatives the corresponding bounds are $O(h_i^{-\rho-1/2})$
+and $O(h_i^{-\rho})$. Summing and inverting gives
+$|\partial_e A_j|\lesssim1$. Here $\rho>1/2$ is used for the term with
+zero derivatives on the centered numerator. Constants depend on a fixed
+bound for the number of graphs.
+\begin{thebibliography}{99}
+
+\bibitem{aprss} A.~Aleman, K.-M.~Perfekt, S.~Richter, C.~Sundberg and J.~Sunkes,
+Cyclicity in the Drury--Arveson space and other weighted Besov spaces,
+\emph{Trans. Amer. Math. Soc.} \textbf{377} (2024), 1273--1298.
+\href{https://doi.org/10.1090/tran/9060}{doi:10.1090/tran/9060}.
+
+\bibitem{arv98} W.~Arveson, Subalgebras of $C^*$-algebras III. Multivariable
+operator theory, \emph{Acta Math.} \textbf{181} (1998), 159--228.
+\href{https://arxiv.org/abs/funct-an/9705007}{arXiv:funct-an/9705007}.
+
+\bibitem{arv02} W.~Arveson, The Dirac operator of a commuting $d$-tuple,
+\emph{J. Funct. Anal.} \textbf{189} (2002), 53--79.
+\href{https://doi.org/10.1006/jfan.2001.3827}{Journal version}.
+
+\bibitem{arv05} W.~Arveson, $p$-summable commutators in dimension $d$,
+\emph{J. Operator Theory} \textbf{54} (2005), no.~1, 101--117.
+\href{https://jot.theta.ro/jot/archive/2005-054-001/2005-054-001-006.pdf}{Journal version}.
+
+\bibitem{am} M.~F. Atiyah and I.~G. Macdonald, \emph{Introduction to Commutative Algebra}, Addison--Wesley, Reading, MA, 1969.
+
+\bibitem{bs} S.~Biswas and O.~M.~Shalit, Stable division and essential
+normality: the non-homogeneous and quasi homogeneous cases,
+\emph{Indiana Univ. Math. J.} \textbf{67} (2018), 169--185.
+\href{https://arxiv.org/abs/1504.03465}{arXiv:1504.03465}.
+
+\bibitem{bcr} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real Algebraic
+Geometry}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~36,
+Springer, Berlin, 1998.
+
+\bibitem{bd} C.~Bruce and A.~Dor-On, A proof of the Arveson--Douglas
+conjecture, preprint, November 2026.
+\href{https://arxiv.org/abs/2611.37464}{arXiv:2611.37464}.
+
+\bibitem{dem} J.-P.~Demailly, \emph{$L^2$ estimates for the
+$\bar\partial$-operator on complex manifolds}, Institut Fourier lecture notes,
+version of 17 September 1996, printed 26 July 2009, Theorem~8.4, pp.~33--34.
+\url{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/estimations_l2.pdf}.
+
+\bibitem{demskoda} J.-P.~Demailly, Pseudoconvex-concave duality and regularization
+of currents, in \emph{Several Complex Variables}, Math. Sci. Res. Inst. Publ.,
+vol.~37 (1999), 233--271, Theorem~10.5.
+\href{https://library2.msri.org/books/Book37/files/demailly.pdf}{MSRI edition}.
+
+\bibitem{ding} L.~Ding, Essential normality of holomorphic Sobolev
+quotient submodules, \emph{Trans. Amer. Math. Soc.}
+\textbf{379} (2026), 7525--7555.
+\href{https://doi.org/10.1090/tran/9717}{doi:10.1090/tran/9717}.
+
+\bibitem{dft} L.~Ding, X.~Fang and X.~Tang, The homogeneous Arveson--Douglas
+theorem, preprint, November 2026.
+\href{https://arxiv.org/abs/2611.41335}{arXiv:2611.41335}.
+
+\bibitem{douady} A.~Douady, Le probl\`eme des modules pour les sous-espaces
+analytiques compacts d'un espace analytique donn\'e, \emph{Ann. Inst. Fourier
+(Grenoble)} \textbf{16} (1966), no.~1, 1--95.
+\href{https://doi.org/10.5802/aif.226}{doi:10.5802/aif.226}.
+
+\bibitem{douglas} R.~G.~Douglas, A new kind of index theorem, in
+\emph{Analysis, Geometry and Topology of Elliptic Operators}, World
+Scientific, 2006, 369--382.
+\href{https://arxiv.org/abs/math/0507542}{arXiv:math/0507542}.
+
+\bibitem{dw} R.~G.~Douglas and K.~Wang, A harmonic analysis approach to
+essential normality of principal submodules, \emph{J. Funct. Anal.}
+\textbf{261} (2011), 3155--3180.
+\href{https://doi.org/10.1016/j.jfa.2011.07.021}{doi:10.1016/j.jfa.2011.07.021}.
+
+\bibitem{dyw} R.~G.~Douglas and Y.~Wang, Geometric Arveson--Douglas
+conjecture and holomorphic extension, \emph{Indiana Univ. Math. J.}
+\textbf{66} (2017), 1499--1535.
+\href{https://arxiv.org/abs/1511.00782}{arXiv:1511.00782}.
+
+\bibitem{ee} M.~Engli\v{s} and J.~Eschmeier, Geometric Arveson--Douglas
+conjecture, \emph{Adv. Math.} \textbf{274} (2015), 606--630.
+Corrigendum, \emph{Adv. Math.} \textbf{278} (2015), 254.
+\href{https://doi.org/10.1016/j.aim.2014.11.026}{doi:10.1016/j.aim.2014.11.026}.
+
+\bibitem{fx} Q.~Fang and J.~Xia, On the essential normality of principal
+submodules of the Drury--Arveson module, \emph{Indiana Univ. Math. J.}
+\textbf{67} (2018), 1439--1498.
+\href{https://doi.org/10.1512/iumj.2018.67.7474}{doi:10.1512/iumj.2018.67.7474}.
+
+\bibitem{gelca} R.~Gelca, Topological Hilbert Nullstellensatz for Bergman spaces,
+\emph{Integral Equations Operator Theory} \textbf{28} (1997), 191--195.
+\href{https://doi.org/10.1007/BF01191817}{doi:10.1007/BF01191817}.
+
+\bibitem{gr} R.~C.~Gunning and H.~Rossi, \emph{Analytic Functions of Several
+Complex Variables}, Prentice-Hall, Englewood Cliffs, NJ, 1965.
+
+\bibitem{groth} A.~Grothendieck, Techniques de construction et théorèmes
+d'existence en g\'eom\'etrie alg\'ebrique IV~: les sch\'emas de Hilbert,
+\emph{S\'eminaire Bourbaki}, exp.~221 (1960--61), 249--276.
+\href{https://www.numdam.org/item/SB_1960-1961__6__249_0/}{Numdam}.
+
+\bibitem{hart} R.~Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in
+Mathematics, vol.~52, Springer, New York, 1977.
+
+\bibitem{hn} M.~Helmer and V.~Nanda, Conormal spaces and Whitney
+stratifications, \emph{Found. Comput. Math.} \textbf{23} (2023), 1745--1780.
+\href{https://doi.org/10.1007/s10208-022-09574-8}{doi:10.1007/s10208-022-09574-8}.
+
+\bibitem{horm} L.~H\"ormander, \emph{The Analysis of Linear Partial
+Differential Operators I. Distribution Theory and Fourier Analysis},
+2nd ed., Grundlehren der mathematischen Wissenschaften, vol.~256, Springer,
+1990, Ch.~II.
+
+\bibitem{kp} K.~Kurdyka and A.~Parusi\'nski, Quasi-convex decomposition
+in o-minimal structures. Application to the gradient conjecture,
+\emph{Adv. Stud. Pure Math.} \textbf{43} (2006), 137--177.
+\href{https://doi.org/10.2969/aspm/04310137}{doi:10.2969/aspm/04310137}.
+
+\bibitem{legruyer} E.~Le Gruyer, Minimal Lipschitz extensions to differentiable
+functions defined on a Hilbert space, \emph{Geom. Funct. Anal.}
+\textbf{19} (2009), 1101--1118.
+\href{https://doi.org/10.1007/s00039-009-0027-1}{doi:10.1007/s00039-009-0027-1}.
+
+\bibitem{rudin} W.~Rudin, Peak-interpolation sets of class $C^1$,
+\emph{Pacific J. Math.} \textbf{75} (1978), 267--279. \href{https://doi.org/10.2140/pjm.1978.75.267}{doi:10.2140/pjm.1978.75.267}.
+
+\bibitem{shalit} O.~M.~Shalit, Stable polynomial division and essential
+normality of graded Hilbert modules, \emph{J. Lond. Math. Soc. (2)}
+\textbf{83} (2011), 273--289.
+\href{https://doi.org/10.1112/jlms/jdq054}{doi:10.1112/jlms/jdq054}.
+
+\bibitem{skoda} H.~Skoda, Application des techniques $L^2$ \`a la th\'eorie des
+id\'eaux d'une alg\`ebre de fonctions holomorphes avec poids,
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{5} (1972), 545--579.
+\href{https://doi.org/10.24033/asens.1237}{doi:10.24033/asens.1237}.
+
+\end{thebibliography}
+\end{document}
